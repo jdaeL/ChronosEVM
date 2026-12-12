@@ -1,4 +1,4 @@
-# Especificación funcional del MVP · v0.1
+# Especificación funcional del MVP · v1.0
 
 ## Actores y flujo
 
@@ -15,9 +15,9 @@
 | Imputación | ID, tarea, autor, fecha de trabajo, minutos, tarifa congelada, estado, fecha de aprobación | Minutos enteros positivos. Se congela la tarifa vigente al registrar. Estados `pendiente`, `aprobada` y `rechazada`. Las decisiones son finales para este MVP. |
 | Corte EVM | Fecha, moneda, BAC, PV, EV, AC, CV, SV, CPI, SPI y EAC | Se deriva de la línea base fija y de los eventos fechados. La consulta incluye eventos hasta el final del día en hora de Lima. |
 
-Arquitectura propuesta para confirmar en el arranque: **Node.js + TypeScript, Express, SQLite y una interfaz web servida desde la misma aplicación**, con HTML/CSS y TypeScript. Un solo repositorio, una base de datos local persistente y dos cuentas de demostración. El servidor verifica el rol y la pertenencia al proyecto en cada operación. Datos sintéticos para el entorno de demo.
+Arquitectura de la línea base: **Node.js 22, TypeScript en el servidor, Express y SQLite**, con una interfaz de HTML, CSS y JavaScript modular servida desde la misma aplicación. Un solo repositorio, una base de datos local persistente y dos cuentas de demostración. El servidor verifica el rol y la pertenencia al proyecto en cada operación. Datos sintéticos para el entorno de demo y USD como moneda de la v1.0.
 
-Revisar el [contrato de integración](api.md) antes de dividir el trabajo. Usar el [caso de referencia](../../fixtures/evm-caso-referencia.json) para las primeras pruebas.
+El [contrato API v1.0](api.md) fija la integración. Usar el [caso de referencia](../../fixtures/evm-caso-referencia.json) para las primeras pruebas.
 
 ## Reglas de cálculo
 
