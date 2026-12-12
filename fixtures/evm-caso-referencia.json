@@ -1,0 +1,74 @@
+{
+  "project": {
+    "id": "portal-demo",
+    "name": "Portal de comercio electrónico",
+    "currency": "USD",
+    "bacCents": 1000000,
+    "startDate": "2026-11-01",
+    "endDate": "2026-11-30"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "budgetCents": 300000,
+      "plannedDate": "2026-11-08",
+      "acceptedDate": "2026-11-08"
+    },
+    {
+      "id": "t2",
+      "budgetCents": 100000,
+      "plannedDate": "2026-11-08",
+      "acceptedDate": "2026-11-09"
+    },
+    {
+      "id": "t3",
+      "budgetCents": 600000,
+      "plannedDate": "2026-11-22",
+      "acceptedDate": null
+    }
+  ],
+  "timeLogs": [
+    {
+      "id": "h1",
+      "taskId": "t1",
+      "workDate": "2026-11-07",
+      "minutes": 2100,
+      "hourlyRateCents": 10000,
+      "status": "approved",
+      "approvedDate": "2026-11-08"
+    },
+    {
+      "id": "h2",
+      "taskId": "t2",
+      "workDate": "2026-11-07",
+      "minutes": 120,
+      "hourlyRateCents": 10000,
+      "status": "pending",
+      "approvedDate": null
+    }
+  ],
+  "expectedCuts": [
+    {
+      "cutoff": "2026-11-08",
+      "pv": "4000.00",
+      "ev": "3000.00",
+      "ac": "3500.00",
+      "cv": "-500.00",
+      "sv": "-1000.00",
+      "cpi": "0.86",
+      "spi": "0.75",
+      "eac": "11666.67"
+    },
+    {
+      "cutoff": "2026-11-09",
+      "pv": "4000.00",
+      "ev": "4000.00",
+      "ac": "3500.00",
+      "cv": "500.00",
+      "sv": "0.00",
+      "cpi": "1.14",
+      "spi": "1.00",
+      "eac": "8750.00"
+    }
+  ]
+}
