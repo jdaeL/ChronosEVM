@@ -50,12 +50,12 @@ GitHub Actions ([ci.yml](.github/workflows/ci.yml)) ejecuta instalación, tipos,
 2. Crea tareas de 3,000 y 1,000 con fecha de hoy. Intenta activar la línea base: se rechaza porque no cuadra.
 3. Agrega la tarea de 6,000 con una fecha posterior y activa.
 4. **Colaborador:** pulsa *Actualizar*, registra 35 h en la primera tarea y envíala a revisión.
-5. **PM:** *Actualizar*, aprueba las horas (cambia AC) y acepta la tarea (cambia EV). Con el corte de hoy: PV 4,000 · EV 3,000 · AC 3,500 · CPI 0.86 · SPI 0.75 · EAC 11,666.67.
+5. **PM:** *Actualizar*, aprueba las horas en *Horas* (cambia AC) y acepta la tarea en *Tareas* (cambia EV). Con el corte de hoy: PV 4,000 · EV 3,000 · AC 3,500 · CPI 0.86 · SPI 0.75 · EAC 11,666.67.
 6. Abre *Portal de comercio electrónico* (caso sembrado) y consulta los cortes del 8, 9 y 30 de noviembre de 2026.
 
 ## Codespaces
 
-*Code → Codespaces → Create codespace*. El contenedor instala, compila y siembra. Luego ejecuta `npm start` y abre el puerto 3000 reenviado. Mantén el puerto privado: las cuentas son de demostración.
+En GitHub, menú *Code*, pestaña *Codespaces*, *Create codespace*. El contenedor instala, compila y siembra. Luego ejecuta `npm start` y abre el puerto 3000 reenviado. Mantén el puerto privado: las cuentas son de demostración.
 
 ## Estructura
 
@@ -70,8 +70,8 @@ test/                pruebas del motor y de aceptación
 
 ## Límites de esta versión
 
-Sin temporizador, exportación, rol cliente, integraciones ni conversión de monedas. La línea base activa no se modifica. Las decisiones sobre imputaciones son finales. No hay gestión de usuarios: solo las cuentas de demostración. No está preparado para exponerse en internet (sin HTTPS ni límite de intentos de inicio de sesión).
+Sin temporizador, exportación, rol cliente, integraciones ni conversión de monedas. La línea base activa no se modifica. Las decisiones sobre imputaciones son finales. No hay gestión de usuarios: solo las cuentas de demostración. No está preparado para exponerse en internet (sin HTTPS).
 
 ## Documentación
 
-[Especificación](docs/specs/mvp.md) · [Contrato API](docs/specs/api.md) · [Caso y cálculo manual](docs/caso-manual.md) · [Aceptación](docs/aceptacion.md) · [Plan](docs/plan.md) · [Seguimiento](docs/seguimiento.md) · [Artículo (borrador)](docs/articulo.md) · [Guía de defensa](docs/guia-defensa.md)
+[Especificación](docs/specs/mvp.md) · [Contrato API](docs/specs/api.md) · [Caso y cálculo manual](docs/caso-manual.md) · [Aceptación](docs/aceptacion.md) · [Pruebas](docs/pruebas.md) · [Normas ISO](docs/normas-iso.md) · [Entregables](docs/entregables/) · [Plan](docs/plan.md) · [Seguimiento](docs/seguimiento.md) · [Guía de defensa](docs/guia-defensa.md)

@@ -10,6 +10,9 @@ import { type Body, date, positiveInt, text } from "./validate.js";
 
 const SESSION_MS = 12 * 60 * 60 * 1000;
 const COOKIE = "chronos_session";
+/** Tras este número de fallos, el usuario queda bloqueado durante LOCK_MS. */
+const MAX_FAILURES = 5;
+const LOCK_MS = 15 * 60 * 1000;
 
 interface User {
   id: string;
@@ -104,6 +107,7 @@ export function createApp(db: Db, now: () => Date = () => new Date()) {
     res.set({
       "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
       "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
     });
     next();
   });
@@ -185,17 +189,31 @@ export function createApp(db: Db, now: () => Date = () => new Date()) {
   // ---------- sesión ----------
 
   const api = express.Router();
+  api.use((_req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    next();
+  });
+  const failures = new Map<string, { count: number; until: number }>();
 
   api.post("/session", (req, res) => {
     const body = (req.body ?? {}) as Body;
     const username = text(body, "username", 60);
     const password = text(body, "password", 200);
+    const failed = failures.get(username);
+    if (failed && failed.count >= MAX_FAILURES && failed.until > now().getTime()) {
+      throw new ApiError(429, "TOO_MANY_ATTEMPTS", "Demasiados intentos fallidos. Espera 15 minutos.");
+    }
     const user = db.prepare("SELECT * FROM users WHERE username = ?").get(username) as
       | (User & { password_hash: string })
       | undefined;
     if (!user || !checkPassword(password, user.password_hash)) {
+      const count = failed && failed.until > now().getTime() ? failed.count + 1 : 1;
+      // Se acota la memoria ante nombres de usuario arbitrarios.
+      if (failures.size >= 1000) failures.clear();
+      failures.set(username, { count, until: now().getTime() + LOCK_MS });
       throw new ApiError(401, "BAD_CREDENTIALS", "Usuario o contraseña incorrectos.");
     }
+    failures.delete(username);
     const token = randomBytes(32).toString("hex");
     db.prepare("DELETE FROM sessions WHERE expires_at < ?").run(now().getTime());
     db.prepare("INSERT INTO sessions VALUES (?, ?, ?)").run(sha256(token), user.id, now().getTime() + SESSION_MS);

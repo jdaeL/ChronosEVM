@@ -1,4 +1,4 @@
-/** Curva S: PV, EV y AC acumulados como escalones sobre un eje de tiempo real. */
+/** Curva S en escalones: el plan (PV) llega hasta el fin del proyecto; AC y EV, hasta el corte. */
 import type { Cut } from "./api.js";
 import { h, money, table } from "./ui.js";
 
@@ -18,11 +18,18 @@ function s(tag: string, attrs: Record<string, string | number>, text?: string): 
   return node;
 }
 
-export function sCurve(cuts: Cut[]): HTMLElement {
+export interface PlanPoint {
+  date: string;
+  pv: number;
+}
+
+export function sCurve(cuts: Cut[], plan: PlanPoint[], endDate: string): HTMLElement {
   const currency = cuts[0].currency;
   const times = cuts.map((c) => Date.parse(c.cutoff));
-  const span = Math.max(times[times.length - 1] - times[0], 1);
-  const max = Math.max(...cuts.flatMap((c) => [Number(c.pv), Number(c.ev), Number(c.ac)]), 1) * 1.08;
+  const cutTime = times[times.length - 1];
+  const end = Math.max(Date.parse(endDate), cutTime);
+  const span = Math.max(end - times[0], 1);
+  const max = Math.max(...cuts.flatMap((c) => [Number(c.ev), Number(c.ac)]), ...plan.map((p) => p.pv), 1) * 1.08;
   const x = (t: number) => M.left + ((t - times[0]) / span) * (W - M.left - M.right);
   const y = (v: number) => H - M.bottom - (v / max) * (H - M.top - M.bottom);
 
@@ -34,19 +41,24 @@ export function sCurve(cuts: Cut[]): HTMLElement {
       s("text", { x: M.left - 8, y: y(value) + 4, "text-anchor": "end" }, Math.round(value).toLocaleString("en-US")),
     );
   }
-  const ticks = new Set([0, Math.floor((cuts.length - 1) / 2), cuts.length - 1]);
-  for (const i of ticks) {
-    const anchor = i === 0 ? "start" : i === cuts.length - 1 ? "end" : "middle";
-    svg.append(s("text", { x: x(times[i]), y: H - 8, "text-anchor": anchor }, cuts[i].cutoff));
+  const isoDay = (t: number) => new Date(t).toISOString().slice(0, 10);
+  for (const [t, anchor] of [[times[0], "start"], [end, "end"]] as const) {
+    svg.append(s("text", { x: x(t), y: H - 8, "text-anchor": anchor }, isoDay(t)));
   }
+  const step = (points: [number, number][]) =>
+    points.map(([t, v], i) => (i ? `H${x(t)}V${y(v)}` : `M${x(t)},${y(v)}`)).join("");
+  const planned: [number, number][] = [[times[0], 0], ...plan.map((p): [number, number] => [Date.parse(p.date), p.pv])];
+  planned.push([end, planned[planned.length - 1][1]]);
   for (const { key } of series) {
-    const path = cuts
-      .map((c, i) => (i ? `H${x(times[i])}V${y(Number(c[key]))}` : `M${x(times[0])},${y(Number(c[key]))}`))
-      .join("");
-    svg.append(s("path", { class: `series ${key}`, d: path }));
-    const last = cuts[cuts.length - 1];
-    svg.append(s("circle", { class: `dot ${key}`, cx: x(times[times.length - 1]), cy: y(Number(last[key])), r: 4 }));
+    const points = key === "pv" ? planned : cuts.map((c, i): [number, number] => [times[i], Number(c[key])]);
+    svg.append(s("path", { class: `series ${key}`, d: step(points) }));
+    const value = Number(cuts[cuts.length - 1][key]);
+    svg.append(s("circle", { class: `dot ${key}`, cx: x(cutTime), cy: y(value), r: 4 }));
   }
+  svg.append(
+    s("line", { class: "cutline", x1: x(cutTime), x2: x(cutTime), y1: M.top, y2: H - M.bottom }),
+    s("text", { x: x(cutTime) + (cutTime > times[0] + span / 2 ? -6 : 6), y: M.top + 10, "text-anchor": cutTime > times[0] + span / 2 ? "end" : "start" }, `Corte ${cuts[cuts.length - 1].cutoff}`),
+  );
 
   const cursor = s("line", { class: "cursor", y1: M.top, y2: H - M.bottom, visibility: "hidden" });
   svg.append(cursor);
@@ -86,6 +98,7 @@ export function sCurve(cuts: Cut[]): HTMLElement {
       {},
       h("summary", {}, "Ver los datos en tabla"),
       table(
+        "Datos de la curva S",
         ["Fecha", "PV", "AC", "EV"],
         cuts.map((c) => [c.cutoff, money(currency, c.pv), money(currency, c.ac), money(currency, c.ev)]),
         "",

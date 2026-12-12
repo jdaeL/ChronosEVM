@@ -198,6 +198,19 @@ describe("flujo obligatorio", () => {
     assert.deepEqual((await other("GET", `/projects/${projectId}/time-logs`)).body, []);
   });
 
+  test("el inicio de sesión se bloquea tras cinco fallos", async () => {
+    const attempt = (password: string) =>
+      fetch(`${base}/session`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: "intruso", password }),
+      });
+    for (let i = 0; i < 5; i++) assert.equal((await attempt("mal")).status, 401);
+    const blocked = await attempt("demo1234");
+    assert.equal(blocked.status, 429);
+    assert.equal(blocked.headers.get("cache-control"), "no-store");
+  });
+
   test("cerrar sesión invalida la cookie", async () => {
     const temp = await login("pm");
     assert.equal((await temp("DELETE", "/session")).status, 204);

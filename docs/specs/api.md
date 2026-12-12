@@ -7,7 +7,7 @@ Describe la API implementada. La [especificación](mvp.md) define el comportamie
 - JSON bajo `/api`. IDs opacos como cadenas. Fechas de negocio `AAAA-MM-DD` en hora de Lima.
 - BAC, presupuestos y tarifas en centavos enteros. Tiempo en minutos enteros. Las métricas EVM van como cadenas con dos decimales. Las indefinidas van como `null` y la interfaz muestra N/D.
 - Sesión por cookie `chronos_session` (`HttpOnly`, `SameSite=Strict`, 12 h). El servidor obtiene usuario y rol de la sesión y comprueba permiso y pertenencia en cada operación.
-- Errores `{ "code": "...", "message": "..." }`: 400 entrada inválida, 401 sin sesión, 403 sin permiso, 404 identificador inexistente, 409 transición incompatible con el estado.
+- Errores `{ "code": "...", "message": "..." }`: 400 entrada inválida, 401 sin sesión, 403 sin permiso, 404 identificador inexistente, 409 transición incompatible con el estado, 429 demasiados intentos de inicio de sesión (cinco fallos bloquean el usuario 15 minutos).
 
 ## Operaciones
 

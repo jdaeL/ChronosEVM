@@ -27,8 +27,8 @@ La semilla agrega una imputación rechazada de 3 h para mostrar que aporta cero.
 
 | Indicador | Fórmula | Corte 8 nov | Corte 9 nov |
 |---|---|---|---|
-| PV | presupuestos con fecha planificada ≤ corte | 3,000 + 1,000 = **4,000** | **4,000** |
-| EV | presupuestos aceptados ≤ corte (0/100) | **3,000** | 3,000 + 1,000 = **4,000** |
+| PV | presupuestos con fecha planificada hasta el corte | 3,000 + 1,000 = **4,000** | **4,000** |
+| EV | presupuestos aceptados hasta el corte (0/100) | **3,000** | 3,000 + 1,000 = **4,000** |
 | AC | horas aprobadas × tarifa congelada | 35 × 100 = **3,500** | **3,500** |
 | CV | EV − AC | **−500** | **500** |
 | SV | EV − PV | **−1,000** | **0** |

@@ -18,19 +18,56 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-export function table(headers: string[], rows: (Node | string)[][], empty: string, numeric: number[] = []) {
+export function table(
+  caption: string,
+  headers: string[],
+  rows: (Node | string)[][],
+  empty: string,
+  numeric: number[] = [],
+) {
   if (!rows.length) return h("p", { class: "muted" }, empty);
   const cls = (i: number): Attrs => (numeric.includes(i) ? { class: "num" } : {});
   return h(
     "div",
-    { class: "table-wrap" },
+    { class: "table-wrap", tabindex: 0, role: "region", "aria-label": caption },
     h(
       "table",
       {},
-      h("thead", {}, h("tr", {}, ...headers.map((text, i) => h("th", cls(i), text)))),
-      h("tbody", {}, ...rows.map((row) => h("tr", {}, ...row.map((cell, i) => h("td", cls(i), cell))))),
+      h("caption", { class: "sr-only" }, caption),
+      h("thead", {}, h("tr", {}, ...headers.map((text, i) => h("th", { scope: "col", ...cls(i) }, text)))),
+      h(
+        "tbody",
+        {},
+        ...rows.map((row) =>
+          h("tr", {}, ...row.map((cell, i) => (i === 0 ? h("th", { scope: "row" }, cell) : h("td", cls(i), cell)))),
+        ),
+      ),
     ),
   );
+}
+
+/** Diálogo modal nativo: atrapa el foco y se cierra con Escape. */
+export function confirmAction(title: string, detail: string, accept: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const dialog = h("dialog", { "aria-labelledby": "confirm-title" });
+    const close = (value: string) => () => dialog.close(value);
+    dialog.append(
+      h("h2", { id: "confirm-title" }, title),
+      h("p", {}, detail),
+      h(
+        "div",
+        { class: "row" },
+        h("button", { type: "button", class: "secondary", autofocus: true, click: close("") }, "Cancelar"),
+        h("button", { type: "button", click: close("ok") }, accept),
+      ),
+    );
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      resolve(dialog.returnValue === "ok");
+    });
+    document.body.append(dialog);
+    dialog.showModal();
+  });
 }
 
 export const field = (label: string, control: HTMLElement) => h("label", {}, label, control);
