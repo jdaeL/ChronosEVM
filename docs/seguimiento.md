@@ -1,6 +1,6 @@
 # Acta, seguimiento y evidencias
 
-Completar con acuerdos y registros reales del equipo. Identificar aparte los costos simulados y los datos sintéticos de la demostración.
+**Actualización del 13 de diciembre de 2026, hora de Lima.** Los estados técnicos de esta página se apoyan en el repositorio, CI y la repetición local de la demo. Las horas registradas por el equipo y la conformidad humana siguen por recopilar.
 
 ## Acta de arranque · línea base v1.0
 
@@ -34,14 +34,15 @@ Desglose de esfuerzo por corte y órdenes de trabajo en [tareas paralelas](tarea
 
 | Corte | Horas acumuladas plan / real | Entregables previstos / aceptados | Desviación y causa | Decisión, responsable y plazo | Evidencia |
 |---|---|---|---|---|---|
-| Sábado 12, 20:00 | 32 h / por recopilar | Primer flujo integrado / pruebas técnicas pasadas | La API entregada difirió de la línea base y Node 22.13.1 falló en Windows | Conciliar API y fijar Node 22.19.0 para el candidato | [Decisiones D-01 y D-03](#cortes-del-equipo) · [Aceptación](aceptacion.md) |
-| Domingo 13, 19:00 | 48 h / pendiente | CA-01 a CA-06 y paquete de entrega / pendiente | | | |
+| Sábado 12, 20:00 | 32 h / sin registro consolidado | Primer flujo integrado / flujo y pruebas disponibles en la rama | La API implementada difirió de la línea base. Node 22.13.1 falló al abrir SQLite en Windows. | Conciliar la API como v1.1 y fijar Node 22.19.0. El PR se integró a las 23:00 de Lima. | [Aceptación](aceptacion.md) · [PR #1](https://github.com/jdaeL/ChronosEVM/pull/1) |
+| Domingo 13, 19:00 (meta) | 48 h / sin registro consolidado | CA-01 a CA-06 y paquete de entrega / verificación técnica realizada en `main` | El producto está integrado. Quedan pendientes la conformidad humana y la evidencia individual. | Entregar sobre `296f225`. QA o Producto registra la aceptación. Cada integrante aporta sus horas y evidencia. | [CI de main](https://github.com/jdaeL/ChronosEVM/actions/runs/49064364349) · [Aceptación](aceptacion.md) |
 
 | Registro | Fecha | Tarea o requisito | Cambio, riesgo o decisión | Impacto en alcance, horas o entrega | Responsable y estado | Evidencia |
 |---|---|---|---|---|---|---|
 | D-01 | 2026-12-12 | CE-03 a CE-06 | Se consolida la API implementada como v1.1. Cambian DTO, rutas de borrador, ventana de sesión y reintentos respecto de la propuesta de arranque. El cálculo EVM y CA-01 a CA-06 se conservan. | Actualiza el contrato para la interfaz y los consumidores | Integrado en el candidato | [Reglas de entrega](specs/api.md#reglas-de-la-versión-de-entrega) |
 | D-02 | 2026-12-12 | CE-10 | La versión funcional incluye la Curva S después de probar el flujo obligatorio | Mejora opcional incluida en el candidato | Validación técnica en [aceptación](aceptacion.md) | [Captura](evidencias/curva-s.png) |
 | D-03 | 2026-12-12 | CE-07, CA-06 | Node 22.13.1 aborta con SQLite en Windows. Se fija Node 22.19.0 y se agrega matriz CI de Linux y Windows con carga de semilla. | Establece el entorno reproducible de la versión | Verificado localmente para la instalación y la suite | [Versión y comandos](../README.md#ejecutar) |
+| D-04 | 2026-12-12 | CE-07, CA-06 | El runner `windows-latest` falló en la instalación nativa de SQLite. Se usó `windows-2022` con Visual Studio 2022, compatible con la herramienta de compilación de Node 22.19.0. | Se conserva la cobertura de CI en Linux y Windows | Ambas plataformas pasaron después del ajuste | [CI fallido](https://github.com/jdaeL/ChronosEVM/actions/runs/49063530963) · [CI corregido](https://github.com/jdaeL/ChronosEVM/actions/runs/49063755896) |
 
 ## Aceptación y cierre
 
@@ -54,18 +55,29 @@ Desglose de esfuerzo por corte y órdenes de trabajo en [tareas paralelas](tarea
 | CA-05 | Pasa en pruebas automatizadas; falta validación humana | [Matriz](aceptacion.md) | |
 | CA-06 | Copia limpia, dos sesiones y reinicio verificados técnicamente; falta conformidad humana | [Matriz](aceptacion.md) | |
 
-- Versión o commit de entrega:
-- Enlaces a CI, ejecución y artículo:
-- Entregables aceptados y pendientes:
-- Lección aprendida:
-- Fecha y participantes que validaron el cierre:
+- **Commit de la demo:** `296f225` en `main`.
+- **Verificación:** instalación, tipos, 15 pruebas, compilación y semilla con Node 22.19.0. En Edge se comprobó el flujo PM/colaborador, los indicadores del caso y la persistencia después de reiniciar. [CI de main](https://github.com/jdaeL/ChronosEVM/actions/runs/49064364349) · [Matriz CA-01 a CA-06](aceptacion.md)
+- **Entregables:** MVP publicado en `main`, [cálculo manual](caso-manual.md) y [artículo IEEE actualizado](entregables/02_Articulo_IEEE_ChronosEVM.docx). La confirmación de aceptación del equipo queda pendiente.
+- **Lección aprendida:** fijar el runtime y probar la instalación en las plataformas de entrega detecta incompatibilidades de las dependencias nativas antes de la demo.
+- **Fecha y participantes de la conformidad:** por registrar tras el recorrido humano.
 
 ## Evidencia individual P6–P8
 
 | Persona | Responsabilidad propia | Entregable y resultado verificable | Técnica, desviación o decisión que explicará | Evidencia para sustentar |
 |---|---|---|---|---|
-| Joel Isaias Condori Leon | Datos y EVM (CE-03 a CE-05): validación del motor y de las reglas de negocio, y pruebas del cálculo | Prueba nueva del motor que confirma que las imputaciones pendientes y rechazadas no suman al AC (7/7 pruebas del motor pasan). Validación manual de CA-01 a CA-05 en Codespaces con sesiones separadas de PM y colaborador | Por qué el AC solo cuenta horas aprobadas con fecha de trabajo y de aprobación dentro del corte, y por qué el cálculo usa centavos enteros y BigInt (EAC 11,666.67 y no 11,627.91, porque el CPI no se redondea antes de dividir) | [PR #2](https://github.com/jdaeL/ChronosEVM/pull/2), [capturas](evidencias/joel/) y columna Validó de [aceptacion.md](aceptacion.md) |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Project Lead | Seguimiento e integración | Acta, PR y decisiones de integración disponibles | Conciliación de la API y del entorno | Confirmar identidad del responsable y enlazar la decisión propia |
+| Producto y artículo | Caso y resultados | Cálculo manual y borrador IEEE disponibles | Alcance de la evidencia del caso sintético | Confirmar aporte individual y resultado |
+| Joel Isaias Condori Leon (Datos y EVM) | Contraste del cálculo EVM y pruebas del motor | Prueba nueva de AC con imputaciones pendientes y rechazadas ([PR #2](https://github.com/jdaeL/ChronosEVM/pull/2)). Validación manual de CA-01 a CA-05 con capturas | Por qué el AC solo cuenta horas aprobadas dentro del corte, y por qué EAC = BAC ÷ CPI completo da 11,666.67 y no 11,627.91 | [PR #2](https://github.com/jdaeL/ChronosEVM/pull/2), [capturas](evidencias/joel/) y columna Validó de [aceptacion.md](aceptacion.md) |
+| UX e integración | Recorrido por los dos roles | Interfaz y capturas disponibles | Separación de aprobación de horas y aceptación de tareas | Confirmar aporte individual y resultado |
+| QA y entrega | Pruebas y reproducibilidad | CI y matriz disponibles | Versión de Node, runner Windows o persistencia | Confirmar aporte individual y registrar la conformidad si corresponde |
+
+## Datos que debe confirmar el equipo
+
+| Pedir a | Dato mínimo | Uso |
+|---|---|---|
+| Los cinco integrantes | Nombre, frente real, horas acumuladas hasta el sábado a las 20:00 y hasta el cierre del domingo | Completar plan-real. Si no hay registro, indicar «sin registro». |
+| Los cinco integrantes | Un aporte propio con enlace, una decisión o revisión que puedan defender y el resultado observado | Completar P6–P8 y asignar los tramos de la presentación. |
+| QA o Producto, con una persona distinta del autor | Nombre, fecha, entorno y resultado por CA-01 a CA-06 luego de repetir la demo | Registrar aceptación humana. |
+| Project Lead | Hora oficial, duración y canal de entrega. Confirmar la laptop y quién operará la demo. | Cerrar logística del ensayo y sustentación. |
+
+Formato para recopilar respuestas: **Nombre / frente / horas sábado / horas domingo / evidencia / decisión o revisión / resultado**.
