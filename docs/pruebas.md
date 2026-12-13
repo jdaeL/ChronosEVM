@@ -37,11 +37,13 @@ Motor EVM, API, permisos, persistencia e interfaz de los dos roles. Ejecutado el
 | Accesibilidad | 0 incumplimientos en 8 vistas (inicio, proyecto nuevo, equipo, diálogo, colaborador, horas, indicadores en tema claro y oscuro) |
 | Pantalla de 390 px | Sin desplazamiento horizontal de página |
 
+GitHub Actions ejecutó con éxito instalación, tipos, pruebas y build en la rama `mvp-funcional` ([ejecución](https://github.com/jdaeL/ChronosEVM/actions/runs/49046730607)).
+
 Una herramienta automática solo detecta una parte de los problemas de accesibilidad.
 
 ## Pendiente
 
 - Repetición de CA-06 por otra persona en otro equipo.
-- Ejecución de GitHub Actions y prueba en Codespaces.
+- Prueba en Codespaces.
 - Revisión con teclado y lector de pantalla por una persona.
 - Prueba de uso con usuarios.

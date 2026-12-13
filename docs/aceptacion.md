@@ -14,7 +14,7 @@ Las pruebas automatizadas se ejecutan con `npm test`. La columna **Validó** la 
 ## Pendiente de verificar a mano
 
 - CA-06 completo: una persona distinta del autor sigue el [README](../README.md) desde una copia limpia en otro equipo.
-- Ejecución de GitHub Actions después de publicar la rama.
+- GitHub Actions: pasa ([ejecución](https://github.com/jdaeL/ChronosEVM/actions/runs/49046730607)).
 - Demo en Codespaces.
 
 ## Capturas
