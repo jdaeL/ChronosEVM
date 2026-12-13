@@ -11,10 +11,11 @@ Las pruebas automatizadas se ejecutan con `npm test`. La columna **Validó** la 
 | CA-05 | Denominadores cero como N/D | `evm.test.ts` · CA-05 | Pasa | |
 | CA-06 | Copia limpia, dos sesiones, datos tras reiniciar | `api.test.ts` · CA-06 (reinicio) | Pasa la persistencia | |
 
+GitHub Actions pasa en la rama ([ejecución](https://github.com/jdaeL/ChronosEVM/actions/runs/49046730607)).
+
 ## Pendiente de verificar a mano
 
 - CA-06 completo: una persona distinta del autor sigue el [README](../README.md) desde una copia limpia en otro equipo.
-- GitHub Actions: pasa ([ejecución](https://github.com/jdaeL/ChronosEVM/actions/runs/49046730607)).
 - Demo en Codespaces.
 
 ## Capturas
