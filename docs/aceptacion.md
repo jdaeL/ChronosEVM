@@ -4,11 +4,11 @@ Las pruebas automatizadas se ejecutan con `npm test`. La columna **Validó** la 
 
 | ID | Escenario | Prueba automatizada | Resultado automatizado | Validó (persona y fecha) |
 |---|---|---|---|---|
-| CA-01 | Proyecto, BAC descuadrado y línea base fija | `api.test.ts` · CA-01 | Pasa | |
-| CA-02 | AC solo con horas aprobadas, tarifa congelada, permisos | `api.test.ts` · CA-02 y CA-04 | Pasa | |
-| CA-03 | Aprobar cambia AC, aceptar cambia EV, repetir conserva | `api.test.ts` · CA-03 | Pasa | |
-| CA-04 | Cifras de referencia y cortes pasados estables | `evm.test.ts` y `api.test.ts` · CA-04 | Pasa | |
-| CA-05 | Denominadores cero como N/D | `evm.test.ts` · CA-05 | Pasa | |
+| CA-01 | Proyecto, BAC descuadrado y línea base fija | `api.test.ts` · CA-01 | Pasa | Joel Condori, 2026-12-13 |
+| CA-02 | AC solo con horas aprobadas, tarifa congelada, permisos | `api.test.ts` · CA-02 y CA-04 | Pasa | Joel Condori, 2026-12-13 |
+| CA-03 | Aprobar cambia AC, aceptar cambia EV, repetir conserva | `api.test.ts` · CA-03 | Pasa | Joel Condori, 2026-12-13 |
+| CA-04 | Cifras de referencia y cortes pasados estables | `evm.test.ts` y `api.test.ts` · CA-04 | Pasa | Joel Condori, 2026-12-13 |
+| CA-05 | Denominadores cero como N/D | `evm.test.ts` · CA-05 | Pasa | Joel Condori, 2026-12-13 |
 | CA-06 | Copia limpia, dos sesiones, datos tras reiniciar | `api.test.ts` · CA-06 (reinicio) | Pasa la persistencia | |
 
 ## Verificación técnica independiente del candidato
@@ -19,9 +19,20 @@ El recorrido automatizado en Edge 159 abrió dos contextos de navegador con sesi
 
 La [ejecución anterior de GitHub Actions](https://github.com/jdaeL/ChronosEVM/actions/runs/49046730607) corresponde a la rama previa. El workflow del candidato verifica los mismos pasos en Linux y Windows.
 
+## Validación manual de Joel Condori (Datos y EVM)
+
+Fecha: 2026-12-13. Entorno: Codespaces, Node.js 22.19.0, rama `feat/datos-evm`, con sesiones separadas de PM y colaborador. Se creó el proyecto *Validación Joel* (BAC USD 10,000) y se consultó el caso sembrado *Portal de comercio electrónico*. Cubre CA-01 a CA-05. CA-06 queda pendiente.
+
+- CA-01: [rechazo de la línea base descuadrada](evidencias/joel/ca01-rechazo-linea-base.png) y [línea base activa](evidencias/joel/ca01-linea-base-activa.png).
+- CA-02: [AC en 0.00 con horas pendientes](evidencias/joel/ca02-ac-cero-pendientes.png).
+- CA-03: [cifras del corte tras aprobar y aceptar](evidencias/joel/ca03-cifras-corte.png).
+- CA-04: [corte del 8 de noviembre](evidencias/joel/ca04-corte-8-nov.png).
+- CA-05: [corte del 1 de noviembre con N/D](evidencias/joel/ca05-corte-1-nov-nd.png).
+- Prueba automatizada nueva del motor: [PR #2](https://github.com/jdaeL/ChronosEVM/pull/2).
+
 ## Pendiente de verificar a mano
 
-- Un integrante distinto del autor repite el recorrido siguiendo el [README](../README.md) y registra su nombre, fecha y resultado en la tabla. Esta conformidad humana completa la evidencia de entrega.
+- Un integrante distinto del autor repite el recorrido siguiendo el [README](../README.md) y registra su nombre, fecha y resultado en la tabla. Esta conformidad humana completa la evidencia de entrega. La validación de Joel Condori cubre CA-01 a CA-05. Falta CA-06.
 - Confirmar la demo en Codespaces si se utiliza para la sustentación.
 
 ## Capturas

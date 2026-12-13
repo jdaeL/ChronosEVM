@@ -64,7 +64,7 @@ Desglose de esfuerzo por corte y órdenes de trabajo en [tareas paralelas](tarea
 
 | Persona | Responsabilidad propia | Entregable y resultado verificable | Técnica, desviación o decisión que explicará | Evidencia para sustentar |
 |---|---|---|---|---|
-| | | | | |
+| Joel Isaias Condori Leon | Datos y EVM (CE-03 a CE-05): validación del motor y de las reglas de negocio, y pruebas del cálculo | Prueba nueva del motor que confirma que las imputaciones pendientes y rechazadas no suman al AC (7/7 pruebas del motor pasan). Validación manual de CA-01 a CA-05 en Codespaces con sesiones separadas de PM y colaborador | Por qué el AC solo cuenta horas aprobadas con fecha de trabajo y de aprobación dentro del corte, y por qué el cálculo usa centavos enteros y BigInt (EAC 11,666.67 y no 11,627.91, porque el CPI no se redondea antes de dividir) | [PR #2](https://github.com/jdaeL/ChronosEVM/pull/2), [capturas](evidencias/joel/) y columna Validó de [aceptacion.md](aceptacion.md) |
 | | | | | |
 | | | | | |
 | | | | | |
