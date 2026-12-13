@@ -2,13 +2,13 @@
 
 MVP académico del Grupo 3 de Gestión de Proyecto de Software (UNSA). Un PM define una línea base, un colaborador registra horas y el PM aprueba imputaciones, acepta tareas y consulta el valor ganado a una fecha de corte.
 
-**Estado:** el flujo obligatorio y la Curva S funcionan. CA-01 a CA-06 están cubiertos por pruebas automatizadas. Falta la validación humana de la [matriz de aceptación](docs/aceptacion.md).
+**Estado:** candidato de integración del MVP, con el flujo obligatorio y la Curva S. Ver el [acta de arranque y seguimiento](docs/seguimiento.md), el [contrato API vigente](docs/specs/api.md) y la [matriz de aceptación](docs/aceptacion.md).
 
 ![Panel del PM](docs/evidencias/panel-pm.png)
 
 ## Ejecutar
 
-Requiere Node.js 22 o posterior.
+Usa **Node.js 22.19.0**, la versión fijada en [.nvmrc](.nvmrc) y usada para CI y Codespaces. Con un gestor compatible con `.nvmrc`, ejecuta `nvm install` y `nvm use`. Comprueba la versión con `node --version` antes de instalar dependencias.
 
 ```bash
 npm ci
@@ -42,7 +42,7 @@ npm test            # motor EVM y flujo CA-01 a CA-06 contra la API
 npm run typecheck
 ```
 
-GitHub Actions ([ci.yml](.github/workflows/ci.yml)) ejecuta instalación, tipos, pruebas y build.
+GitHub Actions ([ci.yml](.github/workflows/ci.yml)) ejecuta instalación, tipos, pruebas, build y carga de la semilla en Linux y Windows.
 
 ## Guion de demostración (unos 5 minutos)
 
@@ -74,4 +74,4 @@ Sin temporizador, exportación, rol cliente, integraciones ni conversión de mon
 
 ## Documentación
 
-[Especificación](docs/specs/mvp.md) · [Contrato API](docs/specs/api.md) · [Caso y cálculo manual](docs/caso-manual.md) · [Aceptación](docs/aceptacion.md) · [Pruebas](docs/pruebas.md) · [Normas ISO](docs/normas-iso.md) · [Entregables](docs/entregables/) · [Plan](docs/plan.md) · [Seguimiento](docs/seguimiento.md) · [Guía de defensa](docs/guia-defensa.md)
+[Especificación](docs/specs/mvp.md) · [Contrato API](docs/specs/api.md) · [Caso y cálculo manual](docs/caso-manual.md) · [Aceptación](docs/aceptacion.md) · [Pruebas](docs/pruebas.md) · [Normas ISO](docs/normas-iso.md) · [Entregables](docs/entregables/) · [Plan](docs/plan.md) · [Seguimiento](docs/seguimiento.md) · [Tareas de arranque](docs/tareas-paralelas.md) · [Guía de defensa](docs/guia-defensa.md)

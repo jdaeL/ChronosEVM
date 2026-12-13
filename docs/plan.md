@@ -1,16 +1,18 @@
 # ChronosEVM | Plan de entrega y especificación del MVP
 
-**Grupo 3 · Gestión de Proyecto de Software · UNSA**  
-**Versión 0.1 para revisión del equipo · viernes 11 de diciembre de 2026**  
-**Cierre interno propuesto: domingo 13 de diciembre · sustentación: lunes 14 de diciembre**
+**Grupo 3 · Gestión de Proyecto de Software · UNSA**
 
-Confirmar en el arranque la hora límite oficial y fijar el cierre interno con margen para la entrega.
+**Línea base v1.0 · viernes 11 de diciembre de 2026**
+
+**Cierre interno: domingo 13 de diciembre a las 19:00 (Lima) · sustentación: lunes 14 de diciembre**
+
+La [línea base de arranque](seguimiento.md) fija los cortes internos. La hora límite oficial se incorpora al acta cuando se confirme.
 
 ## 1. Objetivo del fin de semana
 
 Entregar una aplicación web reproducible que permita configurar un proyecto con presupuesto y tareas, registrar y aprobar horas, aceptar tareas terminadas y consultar indicadores de valor ganado a una fecha de corte. El flujo se acompaña de una propuesta de artículo estilo IEEE, evidencia de gestión del equipo y una demostración con participación de los cinco integrantes.
 
-La propuesta original ya tiene acta, EDT, RACI, riesgos y backlog preliminares. Para esta entrega se reemplaza el plan de 12 semanas por un ciclo de fin de semana con dos cortes. El presupuesto anterior mezclaba cuatro personas, cinco partidas y 384 horas. La nueva línea base se calcula con las horas comprometidas por los cinco para este fin de semana. Las tarifas académicas son simuladas y se registran por separado del gasto efectivo.
+La propuesta original ya tiene acta, EDT, RACI, riesgos y backlog preliminares. Para esta entrega se reemplaza el plan de 12 semanas por un ciclo de fin de semana con dos cortes. El presupuesto anterior mezclaba cuatro personas, cinco partidas y 384 horas. La línea base de fin de semana estima 48 horas-persona para los cinco frentes. Las tarifas académicas son simuladas y se registran por separado del gasto efectivo.
 
 La validación de producto usará un **caso sintético** de una consultora pequeña. Se puede comparar la conciliación manual del caso con la de ChronosEVM y registrar pasos, coincidencia de resultados y, si se mide con un protocolo común, tiempo. Esto permite sustentar factibilidad técnica y el beneficio esperado. La necesidad de mercado y la viabilidad comercial quedan como hipótesis para validar con usuarios. Para la ejecución del equipo se registran **horas, decisiones y avances reales** desde el primer día.
 
@@ -40,7 +42,7 @@ Asignación provisional según la nómina del borrador. El integrante que ya eje
 
 | Responsable | Trabajo del fin de semana | Entregable propio y revisión cruzada |
 |---|---|---|
-| **Project Lead · integrante que ya lo ejerce** | Crear el directorio del proyecto y ejecutar `git init`. Publicar el repositorio cuando corresponda. Cerrar alcance y línea base, administrar tablero y cambios, conducir ambos cortes y el cierre. | Acta, línea base, tablero, registro de cambios y acta de cierre. Revisa el caso y el planteamiento del artículo. |
+| **Project Lead · integrante que ya lo ejerce** | Compartir el commit de arranque, preparar base Express y sesión, administrar tablero y cambios, conducir ambos cortes y el cierre. | Acta, base técnica, registro de cambios y acta de cierre. Revisa el caso y el planteamiento del artículo. |
 | **Rommel Abraham Chambi Velazquez · Producto y artículo** | Preparar el caso sintético y el ejercicio manual, detallar CA-01 y CA-02 con UX, coordinar la aceptación funcional y consolidar el artículo con evidencia de todos. | Caso reproducible, ejercicio manual y borrador del artículo. Revisa que el panel y la demo respondan al problema formulado. |
 | **Joel Isaias Condori Leon · Datos y motor EVM** | Acordar el contrato con UX y QA. Implementar persistencia, reglas de aprobación, cortes, cálculo y pruebas unitarias. Preparar datos semilla. | Contrato, motor, caso numérico y pruebas. Revisa que las pantallas usen la API y traten correctamente los estados. |
 | **Max Junior Soncco Mamani · UX e integración** | Implementar formularios de proyecto, tareas e imputaciones, vista de revisión del PM y panel por fecha. Integrar los roles y ensayar el recorrido con el caso semilla. | PR del flujo web, capturas y demo completa. Revisa el contrato y la lectura de indicadores. |
@@ -66,4 +68,4 @@ Asignación provisional según la nómina del borrador. El integrante que ya eje
 - [ ] **P7 · Dominio y aplicación (I/4, por persona).** Preparar una explicación sustentada sobre la técnica aplicada, un indicador o desviación, la decisión tomada y el resultado observado.
 - [ ] **P8 · Sustentación personal (I/4, por persona).** Preparar un tramo de exposición con evidencia visible y ensayar respuestas sobre el aporte, las decisiones y sus límites.
 
-Documentos asociados: [especificación](specs/mvp.md), [backlog](backlog.md), [seguimiento](seguimiento.md) y [artículo y defensa](articulo-y-defensa.md).
+Documentos asociados: [especificación](specs/mvp.md), [backlog](backlog.md), [tareas paralelas](tareas-paralelas.md), [seguimiento](seguimiento.md) y [artículo y defensa](articulo-y-defensa.md).

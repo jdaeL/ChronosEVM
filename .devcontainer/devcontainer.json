@@ -1,6 +1,9 @@
 {
   "name": "ChronosEVM",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/node:2": { "version": "22.19.0" }
+  },
   "postCreateCommand": "npm ci && npm run build && npm run seed",
   "forwardPorts": [3000],
   "portsAttributes": { "3000": { "label": "ChronosEVM", "onAutoForward": "openPreview" } }

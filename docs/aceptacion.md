@@ -11,12 +11,18 @@ Las pruebas automatizadas se ejecutan con `npm test`. La columna **Validó** la 
 | CA-05 | Denominadores cero como N/D | `evm.test.ts` · CA-05 | Pasa | |
 | CA-06 | Copia limpia, dos sesiones, datos tras reiniciar | `api.test.ts` · CA-06 (reinicio) | Pasa la persistencia | |
 
-GitHub Actions pasa en la rama ([ejecución](https://github.com/jdaeL/ChronosEVM/actions/runs/49046730607)).
+## Verificación técnica independiente del candidato
+
+Se partió de una copia limpia con Node.js 22.19.0 en Windows. Pasaron instalación, verificación de tipos, **15/15 pruebas**, compilación y carga de la semilla.
+
+El recorrido automatizado en Edge 159 abrió dos contextos de navegador con sesiones separadas y una base inicialmente vacía. Validó el rechazo del BAC descuadrado, activación, imputación pendiente, aprobación, restricción de acceso del colaborador, aceptación de la tarea y carga de la Curva S. El corte reprodujo los ocho indicadores de referencia y conservó los registros después de detener y volver a iniciar el servidor. El motor y la API cubren además denominadores cero, tarifa histórica y estabilidad de cortes anteriores.
+
+La [ejecución anterior de GitHub Actions](https://github.com/jdaeL/ChronosEVM/actions/runs/49046730607) corresponde a la rama previa. El workflow del candidato verifica los mismos pasos en Linux y Windows.
 
 ## Pendiente de verificar a mano
 
-- CA-06 completo: una persona distinta del autor sigue el [README](../README.md) desde una copia limpia en otro equipo.
-- Demo en Codespaces.
+- Un integrante distinto del autor repite el recorrido siguiendo el [README](../README.md) y registra su nombre, fecha y resultado en la tabla. Esta conformidad humana completa la evidencia de entrega.
+- Confirmar la demo en Codespaces si se utiliza para la sustentación.
 
 ## Capturas
 

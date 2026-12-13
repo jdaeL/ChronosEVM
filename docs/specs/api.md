@@ -1,11 +1,12 @@
-# Contrato de integración del MVP · v0.2
+# Contrato API del MVP · v1.1
 
-Describe la API implementada. La [especificación](mvp.md) define el comportamiento de negocio. Las reglas marcadas en [Decisiones por confirmar](#decisiones-por-confirmar) completan vacíos de la v0.1 y las debe revisar el equipo.
+Contrato vigente para integrar el MVP. Consolida la línea base de arranque v1.0 y las operaciones de la rama funcional. La [especificación](mvp.md) mantiene los criterios CA-01 a CA-06 y el [acta](../seguimiento.md) registra la conciliación.
 
 ## Convenciones
 
 - JSON bajo `/api`. IDs opacos como cadenas. Fechas de negocio `AAAA-MM-DD` en hora de Lima.
 - BAC, presupuestos y tarifas en centavos enteros. Tiempo en minutos enteros. Las métricas EVM van como cadenas con dos decimales. Las indefinidas van como `null` y la interfaz muestra N/D.
+- Los roles JSON son `pm` y `collaborator`. Las listas se devuelven como arreglos JSON directos. Cada proyecto usa un código de tres letras para su única moneda, con USD en la demostración.
 - Sesión por cookie `chronos_session` (`HttpOnly`, `SameSite=Strict`, 12 h). El servidor obtiene usuario y rol de la sesión y comprueba permiso y pertenencia en cada operación.
 - Errores `{ "code": "...", "message": "..." }`: 400 entrada inválida, 401 sin sesión, 403 sin permiso, 404 identificador inexistente, 409 transición incompatible con el estado, 429 demasiados intentos de inicio de sesión (cinco fallos bloquean el usuario 15 minutos).
 
@@ -57,7 +58,7 @@ Describe la API implementada. La [especificación](mvp.md) define el comportamie
   "ac": "3500.00", "cv": "-500.00", "sv": "-1000.00", "cpi": "0.86", "spi": "0.75", "eac": "11666.67" }
 ```
 
-## Decisiones por confirmar
+## Reglas de la versión de entrega
 
 1. Se puede quitar una tarea mientras el proyecto está en borrador (para corregir errores antes de activar).
 2. Solo se imputa y se envía a revisión con la línea base activa.
@@ -67,3 +68,7 @@ Describe la API implementada. La [especificación](mvp.md) define el comportamie
 6. Repetir `submit`, o decidir dos veces una imputación, devuelve 409.
 7. La tarifa se puede cambiar en cualquier momento y solo afecta a imputaciones nuevas.
 8. Los indicadores los consulta únicamente el PM.
+9. Repetir la aceptación devuelve la tarea y su fecha original. Repetir la activación de una línea base activa devuelve 409.
+10. Los cambios en un borrador se limitan a agregar y eliminar tareas y gestionar las tarifas. Si el proyecto se creó con datos base incorrectos, se puede crear uno nuevo antes de la demo. La interfaz consume estas rutas directamente.
+
+La demo usa `pm` y `colaborador`. Los comandos y las variables del entorno están en el [README](../../README.md). La prueba de interfaz usa el entorno local o un puerto privado de Codespaces.
