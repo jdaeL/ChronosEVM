@@ -17,7 +17,7 @@ Se partió de una copia limpia con Node.js 22.19.0 en Windows. Pasaron instalaci
 
 El recorrido automatizado en Edge 159 abrió dos contextos de navegador con sesiones separadas y una base inicialmente vacía. Validó el rechazo del BAC descuadrado, activación, imputación pendiente, aprobación, restricción de acceso del colaborador, aceptación de la tarea y carga de la Curva S. El corte reprodujo los ocho indicadores de referencia y conservó los registros después de detener y volver a iniciar el servidor. El motor y la API cubren además denominadores cero, tarifa histórica y estabilidad de cortes anteriores.
 
-La [ejecución anterior de GitHub Actions](https://github.com/jdaeL/ChronosEVM/actions/runs/49046730607) corresponde a la rama previa. El workflow del candidato verifica los mismos pasos en Linux y Windows.
+El 13 de diciembre se repitió el recorrido desde `main` (`296f225`) con Node 22.19.0, Edge y una base de prueba separada. Pasaron los 15 tests. Se comprobó el flujo de los dos roles, el rechazo del BAC descuadrado, la Curva S, ocho indicadores y la persistencia tras reinicio. La base semilla de la demo quedó preparada y se verificó el corte del 8 de noviembre. [CI de main en Linux y Windows](https://github.com/jdaeL/ChronosEVM/actions/runs/49064364349)
 
 ## Pendiente de verificar a mano
 
