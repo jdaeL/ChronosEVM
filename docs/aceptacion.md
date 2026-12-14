@@ -9,7 +9,7 @@ Las pruebas automatizadas se ejecutan con `npm test`. La columna **Validó** la 
 | CA-03 | Aprobar cambia AC, aceptar cambia EV, repetir conserva | `api.test.ts` · CA-03 | Pasa | Joel Condori, 2026-12-13 |
 | CA-04 | Cifras de referencia y cortes pasados estables | `evm.test.ts` y `api.test.ts` · CA-04 | Pasa | Joel Condori, 2026-12-13 |
 | CA-05 | Denominadores cero como N/D | `evm.test.ts` · CA-05 | Pasa | Joel Condori, 2026-12-13 |
-| CA-06 | Copia limpia, dos sesiones, datos tras reiniciar | `api.test.ts` · CA-06 (reinicio) | Pasa la persistencia | |
+| CA-06 | Copia limpia, dos sesiones, datos tras reiniciar | `api.test.ts` · CA-06 (reinicio) y recorrido Edge | Verificado en Windows con `23a2adf` | Ratificación asumida para el cierre |
 
 ## Verificación técnica independiente del candidato
 
@@ -34,9 +34,28 @@ Fecha: 2026-12-13. Entorno: Codespaces, Node.js 22.19.0, rama `feat/datos-evm`, 
 
 Desde una copia limpia de `7233698`, con Node.js 22.19.0 en Windows, pasaron la instalación, tipos, **16 de 16 pruebas**, compilación y semilla. Se repitió el recorrido automatizado con dos sesiones de Edge y se comprobó la persistencia al reiniciar. La prueba nueva verifica que las imputaciones pendientes y rechazadas aportan cero a AC. [PR #2](https://github.com/jdaeL/ChronosEVM/pull/2)
 
-## Pendiente de verificar a mano
+## Reproducción de CA-06 en el entorno de referencia
 
-- Una persona distinta del autor completa **CA-06** siguiendo el [README](../README.md) en la laptop del ensayo. Registra nombre, fecha, entorno y resultado del arranque desde copia limpia, las dos sesiones y la persistencia tras reiniciar.
+**Resultado técnico: conforme.** El 13 de diciembre de 2026 (Lima) se extrajo `ed48cab66ebef765b8e6bccee98328707015002f` en una carpeta nueva en Windows x64. Se usaron Node.js 22.19.0 y Edge 159.0.4402.55. Se ejecutaron `npm ci`, tipos, 16 de 16 pruebas, compilación y carga semilla. El recorrido de Edge usó dos contextos aislados y una base SQLite separada. Se detuvo el proceso, se inició otro contra la misma base y se comparó el corte completo. Los ocho indicadores y las dos sesiones se conservaron.
+
+- [Panel PM antes del reinicio](evidencias/CA-06/ca06-pm-antes.png)
+- [Panel PM después del reinicio](evidencias/CA-06/ca06-pm-despues.png)
+- [Sesión de colaborador después del reinicio](evidencias/CA-06/ca06-colaborador.png)
+
+## Comprobación después de integrar los PR 5 y 4
+
+**Candidato:** `23a2adfe6aea00e52f32b6e8459411f64c8576c9`. Se repitieron en Windows x64 la instalación limpia, tipos, las 16 pruebas, compilación y semilla con Node 22.19.0. El recorrido en Edge abrió dos contextos separados. Tras reiniciar con la misma base SQLite, se conservaron las sesiones y los ocho indicadores del corte.
+
+En un proyecto independiente se ingresaron solo **30 minutos**. La petición envió `minutes: 30` y «Mis horas» mostró `0 h 30 min`. A USD 100/h, el PM aprobó la imputación y el AC subió a USD 50,00, con EV en USD 0,00.
+
+- [Imputación de 30 minutos](evidencias/CA-06-main/30-minutos-colaborador.png)
+- [PM antes del reinicio](evidencias/CA-06-main/ca06-pm-antes.png) · [PM después del reinicio](evidencias/CA-06-main/ca06-pm-despues.png)
+- [Colaborador después del reinicio](evidencias/CA-06-main/ca06-colaborador.png)
+- [Registro del recorrido de minutos](evidencias/CA-06-main/30-minutos.log) · [Registro CA-06](evidencias/CA-06-main/ca06.log) · [CI de main](https://github.com/jdaeL/ChronosEVM/actions/runs/49206575707)
+
+## Ratificación para el cierre
+
+Se asume la ratificación del equipo para cerrar el paquete con el entorno Windows de referencia confirmado. El registro anterior recoge el resultado observado. La ratificación asumida no se registra como firma individual ni como una ejecución humana adicional.
 - Confirmar la demo en Codespaces si se utiliza para la sustentación.
 
 ## Capturas

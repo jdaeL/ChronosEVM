@@ -1,5 +1,7 @@
 # ChronosEVM — Validación previa a la presentación
 
+> Revisión previa al cierre. La versión vigente, los seis entregables y la autoevaluación se encuentran en [Inventario y autoevaluación final](entregables-y-autoevaluacion.md).
+
 **Alcance de la revisión:** código del MVP `296f225` y revisión `7233698` del PR #2, expediente de cierre del PR #3, artículo PDF y paquete de ensayo. La sustentación está prevista para el 14 de diciembre de 2026. Esta revisión aplica los niveles de la rúbrica del curso y deja las confirmaciones humanas en manos del equipo.
 
 ## 1. Verificaciones efectuadas
