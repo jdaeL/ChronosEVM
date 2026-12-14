@@ -108,7 +108,8 @@ dialog::backdrop { background: rgb(10 18 32 / 0.6); }
 dialog h2 { font-size: 18px; margin-bottom: 8px; }
 dialog .row { justify-content: flex-end; margin-top: 16px; }
 
-#notice { position: fixed; z-index: 10; right: 16px; bottom: 16px; max-width: 420px; margin: 0; padding: 12px 16px; border-radius: 6px; background: var(--ink); color: var(--on-ink); border-left: 6px solid #3fbf66; }
+/* Sobre la cabecera para no tapar cifras. Deja pasar los clics a lo que cubre. */
+#notice { position: fixed; z-index: 10; top: 8px; left: 50%; transform: translateX(-50%); width: max-content; max-width: min(420px, calc(100vw - 16px)); margin: 0; padding: 10px 16px; border-radius: 6px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-left: 6px solid #3fbf66; box-shadow: 0 4px 16px rgb(0 0 0 / 0.3); pointer-events: none; }
 #notice.error { border-left-color: #ff6b6b; }
 
 .login { max-width: 400px; margin: 48px auto; }
@@ -135,5 +136,12 @@ dialog .row { justify-content: flex-end; margin-top: 16px; }
 .chart .cursor { stroke: var(--muted); stroke-dasharray: 3 3; }
 .tooltip { position: absolute; top: 8px; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 6px 10px; font-size: 12px; white-space: pre; }
 details summary { cursor: pointer; color: var(--accent); margin-top: 8px; }
+
+/* En celular las cifras del corte caben sin deslizar la tabla. */
+@media (max-width: 480px) {
+  .panel { padding: 16px 12px; }
+  th, td { padding-inline: 5px; }
+  table { font-size: 14px; }
+}
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
