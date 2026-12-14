@@ -22,10 +22,10 @@ flowchart LR
 
 | Componente | Responsabilidad | Código o contrato |
 |---|---|---|
-| Interfaz web | Presenta los flujos de PM y colaborador. Consulta indicadores y Curva S. | [Interfaz y cliente de API](https://github.com/jdaeL/ChronosEVM/tree/ed48cab/src/web) |
-| Aplicación y API | Sirve la interfaz, gestiona la sesión y verifica los permisos del proyecto. Fija la línea base y tramita imputaciones y tareas. | [Servidor Express](https://github.com/jdaeL/ChronosEVM/blob/ed48cab/src/server/app.ts) · [Contrato v1.1](specs/api.md) |
-| Persistencia | Guarda usuarios, sesiones, proyectos, integrantes, tareas e imputaciones en un archivo SQLite. | [Esquema y conexión](https://github.com/jdaeL/ChronosEVM/blob/ed48cab/src/server/db.ts) |
-| Motor EVM | Calcula PV, EV, AC y sus indicadores a una fecha de corte. Usa centavos y aritmética entera con BigInt. Redondea al presentar. | [Motor de cálculo](https://github.com/jdaeL/ChronosEVM/blob/ed48cab/src/server/evm.ts) |
+| Interfaz web | Presenta los flujos de PM y colaborador. Consulta indicadores y Curva S. | [Interfaz y cliente de API](https://github.com/jdaeL/ChronosEVM/tree/23a2adf/src/web) |
+| Aplicación y API | Sirve la interfaz, gestiona la sesión y verifica los permisos del proyecto. Fija la línea base y tramita imputaciones y tareas. | [Servidor Express](https://github.com/jdaeL/ChronosEVM/blob/23a2adf/src/server/app.ts) · [Contrato v1.1](specs/api.md) |
+| Persistencia | Guarda usuarios, sesiones, proyectos, integrantes, tareas e imputaciones en un archivo SQLite. | [Esquema y conexión](https://github.com/jdaeL/ChronosEVM/blob/23a2adf/src/server/db.ts) |
+| Motor EVM | Calcula PV, EV, AC y sus indicadores a una fecha de corte. Usa centavos y aritmética entera con BigInt. Redondea al presentar. | [Motor de cálculo](https://github.com/jdaeL/ChronosEVM/blob/23a2adf/src/server/evm.ts) |
 
 ## Flujo que se muestra en la defensa
 
@@ -35,4 +35,4 @@ flowchart LR
 
 La arquitectura se describe en **III.C** del [artículo IEEE](entregables/02_Articulo_IEEE_ChronosEVM.pdf). La **EDT** aparece en **III.D, Tabla I**, y su versión detallada está en el [plan de gestión](plan-gestion-proyectado.md) y en el [Excel de gestión](entregables/06_EDT_CPM_Riesgos_ChronosEVM.xlsx). La presentación grupal muestra la EDT en la diapositiva 2 y la relación entre API y aceptación en la diapositiva 5. [Presentación](entregables/05_Sustentacion_grupal_ChronosEVM.pdf)
 
-En la versión técnica `ed48cab`, GitHub Actions ejecutó instalación, tipos, 16 pruebas, compilación y semilla en Linux y Windows. **CA-06** cuenta con verificación técnica de dos sesiones y persistencia tras reiniciar. Su conformidad humana sigue pendiente. [CI](https://github.com/jdaeL/ChronosEVM/actions/runs/49184948164) · [Aceptación](aceptacion.md)
+En la versión técnica `23a2adf`, GitHub Actions ejecutó instalación, tipos, 16 pruebas, compilación y semilla en Linux y Windows. **CA-06** cuenta con verificación técnica de dos sesiones y persistencia tras reiniciar. La ratificación se asume para el cierre según el acta de aceptación. [CI](https://github.com/jdaeL/ChronosEVM/actions/runs/49206575707) · [Aceptación](aceptacion.md)
