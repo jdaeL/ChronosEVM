@@ -209,19 +209,22 @@ function meter(title: string, formula: string, value: string | null, texts: { ok
 
 function ledger(cut: Cut) {
   const amount = (v: string | null) => (v === null ? "N/D" : money(cut.currency, v));
+  /** Verde desde cero, rojo si es negativa. Sin índice no hay desempeño que calificar. */
+  const variance = (v: string, index: string | null) =>
+    index === null ? amount(v) : h("span", { class: `state ${Number(v) >= 0 ? "good" : "bad"}` }, amount(v));
   const rows = [
-    ["PV, valor planificado", "Presupuesto con fecha hasta el corte", cut.pv],
-    ["EV, valor ganado", "Presupuesto de tareas aceptadas", cut.ev],
-    ["AC, costo real", "Horas aprobadas por su tarifa", cut.ac],
-    ["CV, variación de costo", "EV − AC", cut.cv],
-    ["SV, variación de cronograma", "EV − PV", cut.sv],
-    ["BAC, presupuesto base", "Total de la línea base", cut.bac],
-    ["EAC, estimación al finalizar", "BAC / CPI", cut.eac],
-  ] as const;
+    ["PV, valor planificado", "Presupuesto con fecha hasta el corte", amount(cut.pv)],
+    ["EV, valor ganado", "Presupuesto de tareas aceptadas", amount(cut.ev)],
+    ["AC, costo real", "Horas aprobadas por su tarifa", amount(cut.ac)],
+    ["CV, variación de costo", "EV − AC", variance(cut.cv, cut.cpi)],
+    ["SV, variación de cronograma", "EV − PV", variance(cut.sv, cut.spi)],
+    ["BAC, presupuesto base", "Total de la línea base", amount(cut.bac)],
+    ["EAC, estimación al finalizar", "BAC / CPI", amount(cut.eac)],
+  ];
   return table(
     "Valores del corte",
     ["Indicador", "Cómo se calcula", "Valor"],
-    rows.map(([name, how, value]) => [name, how, amount(value)]),
+    rows,
     "",
     [2],
   );
@@ -483,16 +486,16 @@ function createView() {
 function collaboratorView(project: Project, tasks: Task[], logs: TimeLog[]) {
   const open = tasks.filter((t) => t.status !== "aceptada");
   const logForm = form(
-    (v) =>
-      api("POST", `/tasks/${v.taskId}/time-logs`, {
-        workDate: v.workDate,
-        minutes: Number(v.hours || 0) * 60 + Number(v.minutes || 0),
-      }),
+    async (v) => {
+      const minutes = Number(v.hours || 0) * 60 + Number(v.minutes || 0);
+      if (minutes <= 0) throw new Error("Indica el tiempo trabajado en horas, en minutos o en ambos.");
+      await api("POST", `/tasks/${v.taskId}/time-logs`, { workDate: v.workDate, minutes });
+    },
     "Horas registradas. Quedan pendientes de aprobación.",
     field("Tarea", h("select", { name: "taskId" }, ...open.map((t) => h("option", { value: t.id }, t.title)))),
     field("Fecha de trabajo", input("workDate", { type: "date", value: limaToday(), max: limaToday() })),
-    field("Horas", h("input", { name: "hours", type: "number", min: 0, step: 1, value: 1, class: "short" })),
-    field("Minutos", h("input", { name: "minutes", type: "number", min: 0, max: 59, step: 1, value: 0, class: "short" })),
+    field("Horas", h("input", { name: "hours", type: "number", min: 0, max: 1000, step: 1, placeholder: "0", class: "short" })),
+    field("Minutos", h("input", { name: "minutes", type: "number", min: 0, max: 59, step: 1, placeholder: "0", class: "short" })),
     h("button", {}, "Registrar horas"),
   );
 

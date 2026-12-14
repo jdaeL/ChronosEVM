@@ -64,6 +64,8 @@ export async function api<T>(method: string, path: string, body?: unknown): Prom
     method,
     headers: body === undefined ? {} : { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
+  }).catch(() => {
+    throw new RequestError(0, "No se pudo conectar con el servidor. Comprueba que siga en ejecución.");
   });
   if (response.status === 204) return undefined as T;
   const data = await response.json();
