@@ -1,56 +1,48 @@
-# ChronosEVM — Entregables y autoevaluación
+# ChronosEVM · Inventario y autoevaluación final
 
-**Sustentación del 14 de diciembre de 2026 · Referencia técnica del MVP:** `ed48cab`
+**Sustentación del 14 de diciembre de 2026.** La versión técnica de entrega es `ed48cab` en `main`. La ejecución de CA-06 se verificó el 13 de diciembre, hora de Lima, en Windows con Node.js 22.19.0 y Edge. La ratificación del equipo se asume para el cierre del paquete conforme a la indicación de cierre. Esta premisa no equivale a una firma individual ni a una segunda ejecución humana registrada. [CI de entrega](https://github.com/jdaeL/ChronosEVM/actions/runs/49184948164) · [Aceptación y capturas](aceptacion.md)
 
-Las rutas de este informe son relativas al repositorio. El código y las pruebas de la versión de entrega están en `main`. El artículo, la presentación y los Excel se reúnen en `docs/entregables/`. [PR del MVP](https://github.com/jdaeL/ChronosEVM/pull/1) · [Evidencia y validación de Joel](https://github.com/jdaeL/ChronosEVM/pull/2) · [CI de entrega](https://github.com/jdaeL/ChronosEVM/actions/runs/49184948164)
+## Los seis archivos del ZIP final
 
-## 1. Productos entregables
+| Archivo | Contenido que se puede verificar | Fuente en el repo |
+|---|---|---|
+| `02_Articulo_IEEE_ChronosEVM.pdf` | Artículo IEEE a dos columnas. Presenta el método, la gestión, las cifras EVM y 16 pruebas en `ed48cab`. | [PDF](entregables/02_Articulo_IEEE_ChronosEVM.pdf) · [DOCX editable](entregables/02_Articulo_IEEE_ChronosEVM.docx) |
+| `07_Informe_de_gestion_ChronosEVM.docx` | Expediente Word aprobado. Siete figuras, matriz CA, evidencia del reinicio, trazabilidad de gestión y autoría. | [Word](entregables/07_Informe_de_gestion_ChronosEVM.docx) |
+| `05_Sustentacion_grupal_ChronosEVM.pptx` | Diez diapositivas editables, notas del orador y cinco intervenciones en diez minutos. | [PowerPoint](entregables/05_Sustentacion_grupal_ChronosEVM.pptx) |
+| `05_Sustentacion_grupal_ChronosEVM.pdf` | Versión de lectura de las mismas diez diapositivas. | [PDF de sustentación](entregables/05_Sustentacion_grupal_ChronosEVM.pdf) |
+| `01_Calculo_manual_ChronosEVM.xlsx` | Cálculo independiente de los cortes EVM del 8 y 9 de noviembre. | [Excel de cálculo](entregables/01_Calculo_manual_ChronosEVM.xlsx) |
+| `06_EDT_CPM_Riesgos_ChronosEVM.xlsx` | Cinco paquetes EDT, 13 actividades, holguras, dos rutas críticas, costos y siete riesgos. | [Excel de gestión](entregables/06_EDT_CPM_Riesgos_ChronosEVM.xlsx) |
 
-| Producto | Ubicación | Formato para la entrega o el ensayo | Estado y complemento |
-|---|---|---|---|
-| **Artículo IEEE** | `docs/entregables/02_Articulo_IEEE_ChronosEVM.docx` y `02_Articulo_IEEE_ChronosEVM.pdf` en el mismo directorio | **PDF** para entrega y lectura. **DOCX** para edición. | Artículo a dos columnas con EDT, rutas críticas y matriz de riesgos. Actualizar el plan-real y la conformidad humana si se documentan antes de entregar. |
-| **Acta, alcance y línea base** | `docs/seguimiento.md`, `docs/plan.md`, `docs/backlog.md` | **Markdown** como fuente versionada. Una tabla en la presentación para exponer el alcance y los hitos. | Conserva 48 h-persona, USD 932 estimados y la trazabilidad del backlog. Falta confirmar horas reales y datos oficiales de entrega. |
-| **EDT (WBS), cronograma CPM, presupuesto y matriz de riesgos** | `docs/plan-gestion-proyectado.md` y `docs/entregables/06_EDT_CPM_Riesgos_ChronosEVM.xlsx`. La Tabla I del artículo resume la EDT. | **Markdown** como fuente y **XLSX** editable para duraciones, holguras y riesgos. | Cinco paquetes, 13 actividades, dos rutas críticas de 26 h y siete riesgos. |
-| **Arquitectura, especificación y contrato** | `docs/arquitectura.md`, `docs/specs/mvp.md` y `docs/specs/api.md`. La sección III.C del artículo resume la arquitectura. | **Markdown** con diagrama de componentes, y **PDF IEEE** para entrega. | Trazabilidad de los criterios de aceptación y del contrato API v1.1. La diapositiva 5 relaciona API y pruebas. |
-| **Código, demo y reproducibilidad** | `main`, `README.md`, `test/`, `.github/workflows/ci.yml` | **Git** para código y documentación. **Demo local** con dos sesiones. Capturas **PNG** de respaldo. | MVP integrado, semilla disponible y CI aprobado. Verificar el arranque en la laptop y la presentación en pantalla completa. |
-| **Validación EVM y caso** | `docs/entregables/01_Calculo_manual_ChronosEVM.xlsx`, `docs/caso-manual.md`, `fixtures/evm-caso-referencia.json`, `docs/entregables/03_Caso_viabilidad_y_aceptacion.docx` | **XLSX** para mostrar el cálculo; **Markdown/JSON** para reproducirlo. **DOCX** del caso como anexo, o **PDF** si se pide entregar. | Dos cortes sintéticos y coincidencia del cálculo técnico. Validación de usuarios y estimación de valor comercial quedan pendientes. |
-| **Pruebas, aceptación y cierre** | `docs/pruebas.md`, `docs/aceptacion.md`, `docs/seguimiento.md`, `docs/evidencias/` | **Markdown**, enlace a CI y **PNG**. | 16 pruebas y recorrido técnico documentados. Joel registró CA-01 a CA-05. Falta la conformidad humana de CA-06. |
-| **Guion y presentación grupal** | `docs/informe-y-guion-sustentacion.md` y `docs/entregables/05_Sustentacion_grupal_ChronosEVM.pptx` / `.pdf`. | **PPTX** editable con notas del orador, **PDF** para compartir y **Markdown** para ensayar. | Diez diapositivas, cinco turnos y 10 min propuestos. El archivo 04 corresponde a la presentación individual de partida. |
+El [acta y seguimiento](seguimiento.md), la [arquitectura](arquitectura.md), la [especificación](specs/mvp.md), el [contrato API](specs/api.md), las [capturas](evidencias/) y el [guion](informe-y-guion-sustentacion.md) permanecen como evidencia enlazada en el repositorio. El ZIP contiene únicamente las seis entradas de la tabla.
 
-**Paquete para compartir con el equipo.** Enviar la presentación grupal en PPTX y PDF, el artículo IEEE en PDF, los dos Excel, el guion, el plan de gestión y la arquitectura. Las capturas de la demo y de Joel están en `docs/evidencias/`. CA-06 continúa pendiente de conformidad humana.
+## Revisión de los PR abiertos
 
-### Mejoras previas a la defensa
+| PR | Resultado de la revisión | Incidencia en el cierre |
+|---|---|---|
+| [#4 · Trazabilidad y UX](https://github.com/jdaeL/ChronosEVM/pull/4) | Mapa requisito–pantalla–prueba, guion de dos roles, siete capturas y esfuerzo aproximado del frente de UX de 4,75–5,75 h frente a 5 h proyectadas. CI en Linux y Windows en verde. | Sustenta el aporte de Max en P6 y el seguimiento parcial en P3. Los resultados manuales están acotados por versión. Su registro CA-06 cubre el reinicio, con la instalación limpia aún pendiente en su equipo. La aceptación técnica del paquete se apoya en el entorno Windows de referencia. |
+| [#5 · Registro de horas y panel](https://github.com/jdaeL/ChronosEVM/pull/5) | Corrige el valor inicial de una hora, mejora avisos y lectura del panel, y conserva CI verde en Linux y Windows. La revisión del formulario comprobó que introducir solo 30 minutos envía 90 en `ed48cab` y 30 en `9ca7842`. | Es una corrección relevante para AC y CPI. El paquete conserva el candidato ya verificado. En la demo sobre `ed48cab`, se fijan explícitamente las horas y los minutos cuando se usa este formulario. |
 
-| Orden | Acción | Responsable propuesto | Evidencia de cierre |
-|---|---|---|---|
-| **1** | Completar la conformidad humana de CA-06 desde copia limpia. | Peter, o un integrante distinto del autor | Nombre, fecha, entorno y resultado en `docs/aceptacion.md`. |
-| **2** | Consolidar las horas reales disponibles y un resultado observable de una decisión de gestión. | Joe con los cinco | Dos cortes plan-real. Donde falten horas, indicar «sin registro» y conservar el resto de la evidencia. |
-| **3** | Confirmar turnos y verificar evidencias individuales con la presentación grupal preparada. | Equipo | Cinco intervenciones, un enlace verificable por persona y una pasada cronometrada. |
-| **4** | Contrastar el PDF, las diapositivas y el corte del 8 de noviembre antes de compartir. | Joel, Max y Rommel | El mismo EAC de USD 11.666,67 y las mismas cifras de referencia en los tres medios. |
+La evidencia de los PR puede citarse con su número y versión. Los dos seguían abiertos durante la revisión y sus cambios permanecen fuera del candidato de entrega.
 
-La validación externa puede mejorar la evidencia de viabilidad si se obtiene de forma documentada.
+## Autoevaluación grupal
 
-## 2. Autoevaluación con la rúbrica
+La [rúbrica](fuentes/gps_rubrica_tf.md) asigna 8 puntos grupales y 12 individuales. Los niveles Destacado, Logrado, En proceso e Inicial equivalen a 100 %, 75 %, 50 % y 25 %. La nota siguiente es una autoevaluación del expediente y de la versión empaquetada.
 
-La rúbrica asigna **8 puntos grupales (P1–P5)** y **12 puntos individuales (P6–P8)**. Se aplica la escala oficial de 100 %, 75 %, 50 % y 25 % para Destacado, Logrado, En proceso e Inicial. La autoevaluación corresponde a la evidencia disponible en el repositorio y al artículo actualizado. La calificación docente se determina en la sustentación.
+| Criterio | Puntaje | Nivel y justificación |
+|---|---:|---|
+| **P1 · Caso, valor y viabilidad** | **1,50/2** | **Logrado.** Necesidad y usuario delimitados, propuesta de valor y dos cortes sintéticos comprobados. Ahorro, validación con usuarios y viabilidad comercial siguen sin medir. |
+| **P2 · Planificación** | **2,00/2** | **Destacado.** Acta, alcance, EDT, CPM, dos rutas de 26 h, presupuesto, responsables y riesgos integrados. Las 48 h-persona y USD 932 son estimaciones académicas. |
+| **P3 · Ejecución y control** | **0,75/1** | **Logrado.** Dos cortes, decisiones sobre API y Windows con respaldo de PR y CI, y un registro aproximado del frente UX. Falta consolidar el esfuerzo real del resto del equipo. |
+| **P4 · Artículo** | **2,00/2** | **Destacado.** Problema, método, EDT, riesgos, resultados reproducibles, discusión y referencias coherentes con el candidato de 16 pruebas. El informe complementa la trazabilidad de los resultados. |
+| **P5 · Producto y cierre** | **0,75/1** | **Logrado.** MVP reproducible, 16 pruebas, CA-01 a CA-05 con evidencia manual y CA-06 reproducido en Windows. Se asume la ratificación y se conserva la incidencia de registro por minutos en el candidato. |
+| **Total grupal orientativo** | **7,00/8** | El paquete respalda la planificación, el método y la reproducibilidad del caso. El esfuerzo real consolidado, la validación externa y el defecto del formulario limitan el puntaje. |
 
-| Criterio grupal | Máx. | Nivel propuesto | Puntaje | Evidencia y brecha |
-|---|---:|---|---:|---|
-| **P1 · Caso, valor y viabilidad** | 2 | Logrado | **1,50** | Necesidad y valor definidos, caso sintético y verificación del cálculo. Falta validación con usuarios y evaluación de viabilidad comercial. |
-| **P2 · Planificación** | 2 | Destacado | **2,00** | Acta, alcance, EDT, backlog, calendario CPM, recursos, costos estimados, riesgos y responsables integrados. Las 48 h-persona y USD 932 corresponden a la línea base proyectada. |
-| **P3 · Ejecución y control** | 1 | Logrado | **0,75** | PR, registro de cambios y decisiones verificables sobre API y Windows. Los dos cortes tienen hitos y evidencia de avance. Falta consolidar las horas reales para cerrar la comparación de esfuerzo. |
-| **P4 · Propuesta de artículo** | 2 | Logrado | **1,50** | Problema, método híbrido, EDT, ruta crítica, riesgos, resultados técnicos, discusión y referencias. La discusión de gestión conserva la limitación de horas reales y aceptación humana. |
-| **P5 · Producto y cierre** | 1 | Logrado | **0,75** | Producto operativo y reproducible, demo, código y CI trazables. Queda por documentar la conformidad independiente en la matriz y el cierre humano. |
-| **Total grupal orientativo** | **8** | | **6,50 / 8** | El puntaje usa la evidencia actual. |
+## Evaluación individual
 
-### Parte individual · 12 puntos por persona
+| Criterio | Qué respalda el expediente | Qué se evalúa en la defensa |
+|---|---|---|
+| **P6 · Contribución personal (4)** | Joe, planificación e integración. Rommel, implementación principal. Joel, prueba de AC y aceptación CA-01 a CA-05. Max, trazabilidad y revisión UX en los PR #4 y #5. El aporte propio de Peter sigue por documentar. | Cada integrante muestra su evidencia, identifica su responsabilidad y explica el resultado. La ratificación asumida no prueba autoría. |
+| **P7 · Dominio y aplicación (4)** | El informe y el guion asignan una técnica y un resultado a cada turno. | La persona justifica lo que hizo y conecta la decisión, la desviación y el indicador. |
+| **P8 · Sustentación personal (4)** | Presentación de diez diapositivas y cinco turnos. | Claridad, manejo del tiempo, uso de evidencia y respuestas observadas. |
 
-| Criterio | Máx. | Estado de preparación | Para poder evaluarlo |
-|---|---:|---|---|
-| **P6 · Contribución personal** | 4 | Hay evidencia de planificación e integración, de la implementación de Rommel y de la prueba de AC y la validación CA-01 a CA-05 de Joel. | Cada persona enlaza su aporte, revisión o prueba y el resultado que puede defender. |
-| **P7 · Dominio y aplicación** | 4 | El guion asigna una técnica y una pregunta por persona. | Durante el ensayo, cada persona explica qué aplicó, por qué y cómo conoce el resultado. |
-| **P8 · Sustentación personal** | 4 | Cinco turnos listos para ensayar. | Observar el ensayo y la defensa para evaluar claridad, uso de evidencia y respuestas. |
-
-P6, P7 y P8 se califican por persona con la evidencia y la intervención efectivamente observadas. El subtotal grupal de **6,50/8** permite identificar dónde concentrar el cierre. Las acciones inmediatas con incidencia en la rúbrica son completar el plan-real, registrar la aceptación y preparar evidencia personal para los cinco.
-
-**Fuentes de trabajo:** `docs/fuentes/gps_rubrica_tf.md`, `docs/plan-gestion-proyectado.md`, `docs/informe-y-guion-sustentacion.md`, `docs/seguimiento.md` y `docs/aceptacion.md`.
+Los criterios P6–P8 quedan sin puntuar hasta observar las intervenciones y verificar los aportes personales.
