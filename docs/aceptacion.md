@@ -30,9 +30,13 @@ Fecha: 2026-12-13. Entorno: Codespaces, Node.js 22.19.0, rama `feat/datos-evm`, 
 - CA-05: [corte del 1 de noviembre con N/D](evidencias/Joel/ca05-corte-1-nov-nd.png).
 - Prueba automatizada nueva del motor: [PR #2](https://github.com/jdaeL/ChronosEVM/pull/2).
 
+## Verificación técnica de la versión con la evidencia de Joel
+
+Desde una copia limpia de `7233698`, con Node.js 22.19.0 en Windows, pasaron la instalación, tipos, **16 de 16 pruebas**, compilación y semilla. Se repitió el recorrido automatizado con dos sesiones de Edge y se comprobó la persistencia al reiniciar. La prueba nueva verifica que las imputaciones pendientes y rechazadas aportan cero a AC. [PR #2](https://github.com/jdaeL/ChronosEVM/pull/2)
+
 ## Pendiente de verificar a mano
 
-- Un integrante distinto del autor repite el recorrido siguiendo el [README](../README.md) y registra su nombre, fecha y resultado en la tabla. Esta conformidad humana completa la evidencia de entrega. La validación de Joel Condori cubre CA-01 a CA-05. Falta CA-06.
+- Una persona distinta del autor completa **CA-06** siguiendo el [README](../README.md) en la laptop del ensayo. Registra nombre, fecha, entorno y resultado del arranque desde copia limpia, las dos sesiones y la persistencia tras reiniciar.
 - Confirmar la demo en Codespaces si se utiliza para la sustentación.
 
 ## Capturas

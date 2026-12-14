@@ -2,7 +2,7 @@
 
 **Gestión de Proyectos de Software · UNSA · Sustentación del 14 de diciembre de 2026**
 
-Este informe reúne el texto de gestión que se incorporará al artículo y el guion de los cinco integrantes. La duración propuesta para la exposición es **10 minutos**, sujeta al tiempo que indique el docente. El producto de referencia es el MVP integrado a `main` en `296f225`.
+Este informe reúne el texto de gestión que se incorporará al artículo y el guion de los cinco integrantes. La duración propuesta para la exposición es **10 minutos**, sujeta al tiempo que indique el docente. La referencia es el MVP integrado en `main`, con la prueba y la evidencia manual de Joel del [PR #2](https://github.com/jdaeL/ChronosEVM/pull/2).
 
 ## 1. Texto para incorporar al artículo
 
@@ -46,7 +46,7 @@ Para priorizar riesgos se estimaron probabilidad e impacto en una escala de 1 a 
 | Punto de control | Referencia del plan | Evidencia observada |
 |---|---|---|
 | Primer corte, sábado 12 a las 20:00 | 32 h-persona acumuladas y flujo funcional en la rama | Implementación y pruebas disponibles en `mvp-funcional`. Horas reales sin registro consolidado. |
-| Cierre interno, domingo 13 a las 19:00 | 48 h-persona acumuladas, aceptación y paquete de entrega | MVP integrado en `296f225`, CI en verde y demo local verificada. Horas reales y conformidad humana pendientes. |
+| Cierre interno, domingo 13 a las 19:00 | 48 h-persona acumuladas, aceptación y paquete de entrega | MVP integrado en `296f225`, CI en verde y demo local verificada. Horas reales y conformidad humana de CA-06 pendientes. |
 
 **Tabla propuesta — Riesgos e incidencias de mayor relevancia**
 
@@ -87,7 +87,7 @@ La evidencia permite establecer factibilidad técnica en un caso sintético y re
 ### 4:00–5:45 — Joel Isaias Condori Leon · Contraste EVM
 
 - **Explica:** PV como presupuesto previsto a la fecha, EV como presupuesto de tareas aceptadas y AC como costo de horas aprobadas. Reproduce el corte del 8 de noviembre y aclara por qué EAC se obtiene con precisión completa.
-- **Muestra:** la tabla del cálculo manual o el fixture. Señala en pantalla **PV 4.000, EV 3.000, AC 3.500, CPI 0,86, SPI 0,75 y EAC USD 11.666,67**. Explica que `10.000 ÷ (3.000 ÷ 3.500) = 11.666,67` al redondear al final. [Cálculo manual](https://github.com/jdaeL/ChronosEVM/blob/296f225/docs/caso-manual.md) · [Fixture](https://github.com/jdaeL/ChronosEVM/blob/296f225/fixtures/evm-caso-referencia.json)
+- **Muestra:** su prueba de AC, las capturas de CA-01 a CA-05 y la tabla del cálculo manual o el fixture. [Evidencia de Joel](aceptacion.md#validación-manual-de-joel-condori-datos-y-evm) · [PR #2](https://github.com/jdaeL/ChronosEVM/pull/2) Señala en pantalla **PV 4.000, EV 3.000, AC 3.500, CPI 0,86, SPI 0,75 y EAC USD 11.666,67**. Explica que `10.000 ÷ (3.000 ÷ 3.500) = 11.666,67` al redondear al final. [Cálculo manual](https://github.com/jdaeL/ChronosEVM/blob/296f225/docs/caso-manual.md) · [Fixture](https://github.com/jdaeL/ChronosEVM/blob/296f225/fixtures/evm-caso-referencia.json)
 - **Guion breve:** «La tarea aceptada aporta USD 3.000 de EV y las horas aprobadas suman USD 3.500 de AC. Por eso el CPI queda por debajo de uno. Para proyectar el EAC conservamos el CPI completo y redondeamos al presentar».
 - **Pase:** «Max muestra en la aplicación qué acciones producen esos cambios».
 
@@ -100,8 +100,8 @@ La evidencia permite establecer factibilidad técnica en un caso sintético y re
 
 ### 8:15–10:00 — Peter Sebastian Zuñiga Villacorta · QA, aceptación y cierre
 
-- **Explica:** qué verifican las 15 pruebas, cómo se validó la persistencia y cómo CI hace reproducible la entrega. Distingue la verificación técnica de la conformidad humana de los criterios CA-01 a CA-06.
-- **Muestra:** el CI verde de Windows y Linux, el commit `296f225` y la matriz. Si la revisión independiente se completó, señala nombre, fecha y resultado. Si sigue pendiente, presenta el estado tal como figura en la matriz. [CI de main](https://github.com/jdaeL/ChronosEVM/actions/runs/49064364349) · [Matriz de aceptación](https://github.com/jdaeL/ChronosEVM/blob/182cd41/docs/aceptacion.md)
+- **Explica:** qué verifican las 16 pruebas de la versión con el PR #2, cómo se validó la persistencia y cómo CI hace reproducible la entrega. Distingue la verificación técnica de la conformidad humana de los criterios CA-01 a CA-06.
+- **Muestra:** el CI verde de Windows y Linux y la matriz. Joel registró CA-01 a CA-05. CA-06 conserva su estado pendiente hasta la revisión humana de arranque limpio, dos sesiones y reinicio. [CI del PR #2](https://github.com/jdaeL/ChronosEVM/pull/2/checks) · [Matriz de aceptación](aceptacion.md)
 - **Guion breve:** «El mismo commit pasó instalación, tipos, pruebas, compilación y semilla en ambos sistemas. La verificación local comprobó dos sesiones y persistencia tras reiniciar. La matriz deja trazado el resultado por criterio».
 - **Cierre:** «Entregamos un MVP reproducible y evidencia de cómo se planificó, verificó e integró».
 
