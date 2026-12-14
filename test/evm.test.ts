@@ -55,3 +55,14 @@ test("las fechas de negocio usan la hora de Lima", () => {
   assert.equal(limaDate(new Date("2026-11-09T04:59:00Z")), "2026-11-08");
   assert.equal(limaDate(new Date("2026-11-09T05:00:00Z")), "2026-11-09");
 });
+
+test("AC ignora imputaciones pendientes y rechazadas", () => {
+  const base = { workDate: "2026-11-01", minutes: 60, hourlyRateCents: 10000 };
+  const timeLogs = [
+    { ...base, status: "pending" as const, approvedDate: null },
+    { ...base, status: "rejected" as const, approvedDate: "2026-11-01" },
+  ];
+  const cut = computeCut({ ...reference, timeLogs }, "2026-11-09");
+  assert.equal(cut.ac, "0.00");
+  assert.equal(cut.cpi, null);
+});

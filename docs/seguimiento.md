@@ -35,7 +35,7 @@ Desglose de esfuerzo por corte y órdenes de trabajo en [tareas paralelas](tarea
 | Corte | Horas acumuladas plan / real | Entregables previstos / aceptados | Desviación y causa | Decisión, responsable y plazo | Evidencia |
 |---|---|---|---|---|---|
 | Sábado 12, 20:00 | 32 h / sin registro consolidado | Primer flujo integrado / flujo y pruebas disponibles en la rama | La API implementada difirió de la línea base. Node 22.13.1 falló al abrir SQLite en Windows. | Conciliar la API como v1.1 y fijar Node 22.19.0. El PR se integró a las 23:00 de Lima. | [Aceptación](aceptacion.md) · [PR #1](https://github.com/jdaeL/ChronosEVM/pull/1) |
-| Domingo 13, 19:00 (meta) | 48 h / sin registro consolidado | CA-01 a CA-06 y paquete de entrega / verificación técnica realizada en `main` | El producto está integrado. Quedan pendientes la conformidad humana y la evidencia individual. | Entregar sobre `296f225`. QA o Producto registra la aceptación. Cada integrante aporta sus horas y evidencia. | [CI de main](https://github.com/jdaeL/ChronosEVM/actions/runs/49064364349) · [Aceptación](aceptacion.md) |
+| Domingo 13, 19:00 (meta) | 48 h / sin registro consolidado | CA-01 a CA-06 y paquete de entrega / verificación técnica realizada en `main` | El producto está integrado. Joel verificó CA-01 a CA-05. CA-06 queda pendiente de conformidad humana. | Exponer la versión de `main` con el PR #2 incorporado. QA registra CA-06. Cada integrante aporta sus horas y evidencia. | [CI de main](https://github.com/jdaeL/ChronosEVM/actions/runs/49064364349) · [Aceptación](aceptacion.md) |
 
 | Registro | Fecha | Tarea o requisito | Cambio, riesgo o decisión | Impacto en alcance, horas o entrega | Responsable y estado | Evidencia |
 |---|---|---|---|---|---|---|
@@ -48,16 +48,16 @@ Desglose de esfuerzo por corte y órdenes de trabajo en [tareas paralelas](tarea
 
 | Prueba | Estado | Evidencia y defecto si corresponde | Validó |
 |---|---|---|---|
-| CA-01 | Pasa en pruebas automatizadas; falta validación humana | [Matriz](aceptacion.md) | |
-| CA-02 | Pasa en pruebas automatizadas; falta validación humana | [Matriz](aceptacion.md) | |
-| CA-03 | Pasa en pruebas automatizadas; falta validación humana | [Matriz](aceptacion.md) | |
-| CA-04 | Pasa en pruebas automatizadas; falta validación humana | [Matriz](aceptacion.md) | |
-| CA-05 | Pasa en pruebas automatizadas; falta validación humana | [Matriz](aceptacion.md) | |
+| CA-01 | Verificado técnica y manualmente | [Matriz y capturas](aceptacion.md#validación-manual-de-joel-condori-datos-y-evm) | Joel Condori, 2026-12-13 |
+| CA-02 | Verificado técnica y manualmente | [Matriz y capturas](aceptacion.md#validación-manual-de-joel-condori-datos-y-evm) | Joel Condori, 2026-12-13 |
+| CA-03 | Verificado técnica y manualmente | [Matriz y capturas](aceptacion.md#validación-manual-de-joel-condori-datos-y-evm) | Joel Condori, 2026-12-13 |
+| CA-04 | Verificado técnica y manualmente | [Matriz y capturas](aceptacion.md#validación-manual-de-joel-condori-datos-y-evm) | Joel Condori, 2026-12-13 |
+| CA-05 | Verificado técnica y manualmente | [Matriz y capturas](aceptacion.md#validación-manual-de-joel-condori-datos-y-evm) | Joel Condori, 2026-12-13 |
 | CA-06 | Copia limpia, dos sesiones y reinicio verificados técnicamente; falta conformidad humana | [Matriz](aceptacion.md) | |
 
-- **Commit de la demo:** `296f225` en `main`.
-- **Verificación:** instalación, tipos, 15 pruebas, compilación y semilla con Node 22.19.0. En Edge se comprobó el flujo PM/colaborador, los indicadores del caso y la persistencia después de reiniciar. [CI de main](https://github.com/jdaeL/ChronosEVM/actions/runs/49064364349) · [Matriz CA-01 a CA-06](aceptacion.md)
-- **Entregables:** MVP publicado en `main`, [cálculo manual](caso-manual.md) y [artículo IEEE actualizado](entregables/02_Articulo_IEEE_ChronosEVM.docx). La confirmación de aceptación del equipo queda pendiente.
+- **Demo de referencia:** MVP de `296f225` con la evidencia y la prueba adicional del [PR #2](https://github.com/jdaeL/ChronosEVM/pull/2). Código de aplicación sin cambios en ese PR.
+- **Verificación:** instalación, tipos, 16 pruebas, compilación y semilla con Node 22.19.0. En Edge se comprobó el flujo PM/colaborador, los indicadores del caso y la persistencia después de reiniciar. [CI del PR #2](https://github.com/jdaeL/ChronosEVM/pull/2/checks) · [Matriz CA-01 a CA-06](aceptacion.md)
+- **Entregables:** MVP publicado en `main`, [cálculo manual](caso-manual.md) y [artículo IEEE actualizado](entregables/02_Articulo_IEEE_ChronosEVM.docx). Joel documentó CA-01 a CA-05. La confirmación humana de CA-06 queda pendiente.
 - **Lección aprendida:** fijar el runtime y probar la instalación en las plataformas de entrega detecta incompatibilidades de las dependencias nativas antes de la demo.
 - **Fecha y participantes de la conformidad:** por registrar tras el recorrido humano.
 
@@ -67,7 +67,7 @@ Desglose de esfuerzo por corte y órdenes de trabajo en [tareas paralelas](tarea
 |---|---|---|---|---|
 | Project Lead | Seguimiento e integración | Acta, PR y decisiones de integración disponibles | Conciliación de la API y del entorno | Confirmar identidad del responsable y enlazar la decisión propia |
 | Producto y artículo | Caso y resultados | Cálculo manual y borrador IEEE disponibles | Alcance de la evidencia del caso sintético | Confirmar aporte individual y resultado |
-| Datos y EVM | Cálculo y pruebas del motor | Fixture, motor y pruebas disponibles | Regla 0/100, tarifa histórica o precisión del EAC | Confirmar aporte individual y resultado |
+| Joel Isaias Condori Leon (Datos y EVM) | Contraste del cálculo EVM y pruebas del motor | Prueba nueva de AC con imputaciones pendientes y rechazadas ([PR #2](https://github.com/jdaeL/ChronosEVM/pull/2)). Validación manual de CA-01 a CA-05 con capturas | Por qué el AC solo cuenta horas aprobadas dentro del corte, y por qué EAC = BAC ÷ CPI completo da 11,666.67 y no 11,627.91 | [PR #2](https://github.com/jdaeL/ChronosEVM/pull/2), [capturas](evidencias/Joel/) y columna Validó de [aceptacion.md](aceptacion.md) |
 | UX e integración | Recorrido por los dos roles | Interfaz y capturas disponibles | Separación de aprobación de horas y aceptación de tareas | Confirmar aporte individual y resultado |
 | QA y entrega | Pruebas y reproducibilidad | CI y matriz disponibles | Versión de Node, runner Windows o persistencia | Confirmar aporte individual y registrar la conformidad si corresponde |
 
@@ -77,7 +77,7 @@ Desglose de esfuerzo por corte y órdenes de trabajo en [tareas paralelas](tarea
 |---|---|---|
 | Los cinco integrantes | Nombre, frente real, horas acumuladas hasta el sábado a las 20:00 y hasta el cierre del domingo | Completar plan-real. Si no hay registro, indicar «sin registro». |
 | Los cinco integrantes | Un aporte propio con enlace, una decisión o revisión que puedan defender y el resultado observado | Completar P6–P8 y asignar los tramos de la presentación. |
-| QA o Producto, con una persona distinta del autor | Nombre, fecha, entorno y resultado por CA-01 a CA-06 luego de repetir la demo | Registrar aceptación humana. |
+| QA o Producto, con una persona distinta del autor | Nombre, fecha, entorno y resultado de CA-06 en la laptop del ensayo | Registrar aceptación humana. |
 | Project Lead | Hora oficial, duración y canal de entrega. Confirmar la laptop y quién operará la demo. | Cerrar logística del ensayo y sustentación. |
 
 Formato para recopilar respuestas: **Nombre / frente / horas sábado / horas domingo / evidencia / decisión o revisión / resultado**.

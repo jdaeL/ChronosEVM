@@ -32,7 +32,7 @@ Motor EVM, API, permisos, persistencia e interfaz de los dos roles. Ejecutado el
 
 | Prueba | Resultado |
 |---|---|
-| Automatizadas | 15 de 15 pasan |
+| Automatizadas | 16 de 16 pasan en la revisión `7233698` con Node.js 22.19.0. La revisión inicial de `296f225` tenía 15 de 15. |
 | Recorrido por la interfaz | Reproduce PV 4,000, EV 3,000, AC 3,500, CPI 0.86, SPI 0.75 y EAC 11,666.67 |
 | Accesibilidad | 0 incumplimientos en 8 vistas (inicio, proyecto nuevo, equipo, diálogo, colaborador, horas, indicadores en tema claro y oscuro) |
 | Pantalla de 390 px | Sin desplazamiento horizontal de página |
@@ -40,6 +40,8 @@ Motor EVM, API, permisos, persistencia e interfaz de los dos roles. Ejecutado el
 GitHub Actions ejecutó con éxito instalación, tipos, pruebas y build en la rama `mvp-funcional` ([ejecución](https://github.com/jdaeL/ChronosEVM/actions/runs/49046730607)).
 
 Una herramienta automática solo detecta una parte de los problemas de accesibilidad.
+
+Joel Condori verificó manualmente CA-01 a CA-05 en Codespaces. La [matriz](aceptacion.md) enlaza las capturas. La verificación técnica de CA-06 se repitió en una copia limpia en Windows.
 
 ## Pendiente
 
