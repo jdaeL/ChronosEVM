@@ -23,11 +23,11 @@ El 13 de diciembre se repitió el recorrido desde `main` (`296f225`) con Node 22
 
 Fecha: 2026-12-13. Entorno: Codespaces, Node.js 22.19.0, rama `feat/datos-evm`, con sesiones separadas de PM y colaborador. Se creó el proyecto *Validación Joel* (BAC USD 10,000) y se consultó el caso sembrado *Portal de comercio electrónico*. Cubre CA-01 a CA-05. CA-06 queda pendiente.
 
-- CA-01: [rechazo de la línea base descuadrada](evidencias/joel/ca01-rechazo-linea-base.png) y [línea base activa](evidencias/joel/ca01-linea-base-activa.png).
-- CA-02: [AC en 0.00 con horas pendientes](evidencias/joel/ca02-ac-cero-pendientes.png).
-- CA-03: [cifras del corte tras aprobar y aceptar](evidencias/joel/ca03-cifras-corte.png).
-- CA-04: [corte del 8 de noviembre](evidencias/joel/ca04-corte-8-nov.png).
-- CA-05: [corte del 1 de noviembre con N/D](evidencias/joel/ca05-corte-1-nov-nd.png).
+- CA-01: [rechazo de la línea base descuadrada](evidencias/Joel/ca01-rechazo-linea-base.png) y [línea base activa](evidencias/Joel/ca01-linea-base-activa.png).
+- CA-02: [AC en 0.00 con horas pendientes](evidencias/Joel/ca02-ac-cero-pendientes.png).
+- CA-03: [cifras del corte tras aprobar y aceptar](evidencias/Joel/ca03-cifras-corte.png).
+- CA-04: [corte del 8 de noviembre](evidencias/Joel/ca04-corte-8-nov.png).
+- CA-05: [corte del 1 de noviembre con N/D](evidencias/Joel/ca05-corte-1-nov-nd.png).
 - Prueba automatizada nueva del motor: [PR #2](https://github.com/jdaeL/ChronosEVM/pull/2).
 
 ## Pendiente de verificar a mano
