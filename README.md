@@ -74,4 +74,4 @@ Sin temporizador, exportación, rol cliente, integraciones ni conversión de mon
 
 ## Documentación
 
-[Especificación](docs/specs/mvp.md) · [Contrato API](docs/specs/api.md) · [Caso y cálculo manual](docs/caso-manual.md) · [Aceptación](docs/aceptacion.md) · [Pruebas](docs/pruebas.md) · [Normas ISO](docs/normas-iso.md) · [Entregables](docs/entregables/) · [Plan](docs/plan.md) · [Seguimiento](docs/seguimiento.md) · [Tareas de arranque](docs/tareas-paralelas.md) · [Guía de defensa](docs/guia-defensa.md)
+[Especificación](docs/specs/mvp.md) · [Contrato API](docs/specs/api.md) · [Arquitectura](docs/arquitectura.md) · [Caso y cálculo manual](docs/caso-manual.md) · [Aceptación](docs/aceptacion.md) · [Pruebas](docs/pruebas.md) · [Normas ISO](docs/normas-iso.md) · [Entregables](docs/entregables-y-autoevaluacion.md) · [Presentación grupal](docs/entregables/05_Sustentacion_grupal_ChronosEVM.pdf) · [Plan](docs/plan.md) · [Seguimiento](docs/seguimiento.md) · [Tareas de arranque](docs/tareas-paralelas.md) · [Guía de defensa](docs/guia-defensa.md)
